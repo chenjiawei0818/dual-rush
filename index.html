@@ -94,8 +94,6 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
 #guide .how {border-top:2px solid #454879; margin-top:1em; padding-top:1em; color:#babee5}
 #stats p {color:#d2d0f2; margin:1.25em 0}
 #points {font-size:2.35em}
-#trophy {margin:0 auto 2cqw; font-size:12cqw; filter:drop-shadow(0 0 1.5cqw #ffbf414d)}
-#trophy:not([hidden])+h2 {color:#ffea72}
 #panel .gold {margin:4.5cqw auto 0; min-width:51cqw; height:min(13.7cqw,9.2cqh); font-size:1.33em}
 .back {background:transparent; font-weight:700; color:#c1c5ee; padding:.7em 1.5em; margin:.25em 0 -.6em}
 .back:hover {color:white}
@@ -146,7 +144,7 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
   #guide {font-size:min(4cqw,2.48cqh)}
 }
 
-/* Mode selection and endless run details */
+/* Start menu and endless run details */
 #modes {display:flex; width:83.5%; gap:2.4cqw; height:10.2cqh}
 #modes button {min-width:0; height:100%; flex:1; flex-direction:column; gap:.6cqw; padding:.5cqw 0 1.45cqw; font-size:min(4.7cqw,3.4cqh); letter-spacing:.05em}
 #modes span {display:flex; gap:1.2cqw; align-items:center}
@@ -169,8 +167,8 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
 .endless #loadout {margin-top:2.7cqw;gap:1.1cqw}
 .endless #loadout>div {padding:1.35cqw .4cqw}
 #loadout small {display:block; font-weight:500; font-size:.82em; margin-top:.5cqw; color:#beb8e5}
-#carry:not([hidden]) + #primary {margin-top:2.4cqw}
-#carry:not([hidden]) ~ #back {margin-top:.45em}
+#submitScore:not([hidden]) + #primary {margin-top:2.4cqw}
+#submitScore:not([hidden]) ~ #back {margin-top:.45em}
 #guide h3 {margin:.6em 0 .18em}
 #guide p {line-height:1.4}
 #guide .how {margin-top:.75em; padding-top:.75em}
@@ -179,8 +177,72 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
   #guide p {line-height:1.38}
 }
 </style>
+  <style>
+#leaderboard {
+  width:min(92vw,454px); max-width:none; height:min(92dvh,612px); max-height:none;
+  margin:auto; padding:clamp(12px,4vw,22px);
+  overflow:auto; touch-action:pan-y; overscroll-behavior:contain;
+  border:3px solid var(--ink); color:#f4f3ff; background:linear-gradient(#282750,#15152f);
+  box-shadow:0 0 0 2px #8982d8,inset 0 0 0 3px #44457a,0 6px #080821;
+  font-size:clamp(14px,3.8vw,16px); font-weight:700;
+  container-type:inline-size
+}
+#leaderboard[open] {display:flex; flex-direction:column}
+#leaderboard>* {flex-shrink:0}
+#leaderboard::backdrop {background:#05051bcc; backdrop-filter:blur(3px)}
+#leaderboard button {display:flex; align-items:center; justify-content:center; gap:.45em}
+.boardTop,.boardBar,#boardForm>div {display:flex; align-items:center; gap:.55em}
+.boardTop>svg {font-size:1.85em; filter:drop-shadow(0 3px var(--ink))}
+#boardTitle {font-size:1.58em; letter-spacing:.06em}
+#boardClose {margin-left:auto; width:38px; height:38px; background:#363568; color:#cdcbfa; clip-path:var(--corner); box-shadow:inset 0 0 0 2px #6667a4}
+#boardForm {margin-top:.85em; padding:.8em; background:#10122c; border:1px solid #46457d}
+#boardRun {color:var(--yellow); font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+#boardForm>div {margin:.52em 0 .4em; gap:.4em}
+#boardName {
+  flex:1; min-width:0; width:0; height:42px; background:#1a1b3c; color:white;
+  font:inherit; font-size:16px; border:2px solid #555995; border-radius:0; padding:0 .54em;
+  touch-action:manipulation; user-select:text; -webkit-user-select:text
+}
+#boardName:focus {outline:none; border-color:var(--cyan)}
+#boardName::placeholder {color:#a5a7c9; font-size:14px}
+#boardSubmit {min-width:0; padding:0 .93em .25em; height:46px; font-size:1.02em}
+#boardSubmit:disabled {filter:grayscale(.7)}
+#boardPrivacy {color:#b5badc; font-size:clamp(12px,4cqw,14px); font-weight:500}
+#boardFeedback {margin-top:.8em; color:#8bffd3; overflow-wrap:anywhere}
+#boardFeedback.boardError {color:#ff92a6}
+.boardBar {justify-content:space-between; margin:.88em 0; color:#c0bfe4; line-height:1.6; font-size:clamp(12px,4.3cqw,14px)}
+#boardRefresh {flex:none; color:var(--cyan); font-size:1.08em; background:transparent; padding:0 .4em; height:38px}
+.boardTable {display:flex; flex-direction:column; flex:1; min-height:9.8em; background:#10112a; border:1px solid #424276}
+.boardLabels,#boardRows li {
+  display:grid; grid-template-columns:14% 1fr 16% 41%;
+  align-items:center; padding:.75em 2%; text-align:center; font-variant-numeric:tabular-nums
+}
+.boardLabels {padding:.56em 2%; color:#c4c5e8; font-size:.9em; background:#2e305c}
+.boardLabels span:nth-child(2),#boardRows span:nth-child(2) {text-align:left; padding-left:.45em}
+.boardLabels span:last-child,#boardRows span:last-child {text-align:right; padding-right:.4em}
+#boardNotice {margin:auto; padding:.8em; text-align:center; color:#bfbeed}
+#boardNotice svg {font-size:2.75em; margin:0 auto .35em; opacity:.85}
+#boardRows {
+  padding:0; margin:0; list-style:none;
+  touch-action:pan-y; overflow:auto; scrollbar-color:#7879c3 transparent; scrollbar-width:thin
+}
+#boardRows li {border-bottom:1px solid #292b50}
+#boardRows li:last-child {border-bottom:0}
+#boardRows span {overflow-wrap:anywhere}
+#boardRows span:first-child {color:#9499cc; font:bold 1.08em monospace}
+#boardRows li:nth-child(-n+3) span:first-child {
+  background:var(--yellow); color:#332344; width:1.64em; margin:auto; line-height:1.4;
+  box-shadow:inset 0 -3px #c77b15; clip-path:var(--corner)
+}
+#boardRows li:nth-child(2) span:first-child {background:#dce9ff; box-shadow:inset 0 -3px #8296cd}
+#boardRows li:nth-child(3) span:first-child {background:#ffa566; box-shadow:inset 0 -3px #bf5f3b}
+#boardRows span:nth-child(3) {color:#bfc7fa}
+#boardRows span:last-child {font:bold clamp(14px,4.7cqw,17px) monospace; color:#ffe363}
+#boardRows .longScore:last-child {font-size:clamp(10px,3.52cqw,14px)}
+#boardRows li.boardMine {background:#133453; color:#75f8ff; box-shadow:inset 3px 0 var(--cyan)}
+</style>
 </head>
-<body>
+<body class="endless">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="cup" viewBox="0 0 20 18">
       <path fill="#f19117" d="M4 1h12v1h4v5h-1v2h-2v1h-3v1h-2v3h3v2h1v2H4v-2h1v-2h3v-3H6v-1H3V9H1V7H0V2h4zm0 3H2v3h1v1h2zm12 0-1 4h2V7h1V4z" fill-rule="evenodd"/>
@@ -238,7 +300,7 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
     <canvas id="game" aria-label="点击左边消灭怪物，点击右边射击奖励，进化后到线领取"></canvas>
     <div class="hud">
       <div class="score" aria-label="得分"><svg><use href="#star"/></svg><strong id="score"></strong></div>
-      <div class="wave"><span id="waveLabel">波次</span> <strong id="wave"></strong></div>
+      <div class="wave"><span id="waveLabel">无尽</span> <strong id="wave"></strong></div>
       <div class="hearts" id="hearts">
         <svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
       </div>
@@ -249,8 +311,8 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
     </div>
     <section id="start">
       <div id="modes">
-        <button class="gold" id="go" aria-label="经典模式"><span><svg><use href="#play"/></svg>经典模式</span><small>守住 5 波</small></button>
-        <button class="gold infinite" id="endless" aria-label="无尽模式"><span><svg><use href="#infinity"/></svg>无尽模式</span><small id="waveBest">火力觉醒 · 无限进化</small></button>
+        <button class="gold" id="go"><span><svg><use href="#play"/></svg>开始游戏</span><small id="waveBest">无尽模式 · 无限进化</small></button>
+        <button class="gold infinite" id="openBoard" aria-haspopup="dialog"><span><svg><use href="#cup"/></svg>好友榜</span><small>在线排名 · 前 20 名</small></button>
       </div>
       <p class="instructions desktop"><kbd>←</kbd><kbd>→</kbd> <i>/</i> <kbd>A</kbd><kbd>D</kbd> 切换赛道 <em>·</em> 自动射击</p>
       <p class="instructions mobile">轻触左右赛道切换 <em>·</em> 自动射击</p>
@@ -265,13 +327,12 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
     </div>
     <div id="overlay" hidden>
       <section role="dialog" aria-modal="true" aria-labelledby="heading" id="panel">
-        <svg id="trophy" hidden><use href="#cup"/></svg>
         <h2 id="heading"></h2>
         <div id="loadout" hidden></div>
         <div id="runInfo" hidden></div>
         <div id="guide" hidden>
           <h3 class="red"><svg><use href="#invader"/></svg>左路 · 消灭怪物</h3>
-          <p>漏怪扣一颗心，首领越线即失败。经典共 5 波，无尽每 5 波出现首领。</p>
+          <p>漏怪扣一颗心，每 5 波出现首领。首领越线即失败，击败后继续下一波。</p>
           <h3 class="blue"><svg><use href="#power"/></svg>右路 · 射击进化</h3>
           <p>每点伤害积 2 分，换道保留分数。奖励到蓝线自动领取。暂停可看装备。</p>
           <h3 class="violet"><svg><use href="#infinity"/></svg>无尽 · 继承同类进度</h3>
@@ -281,7 +342,7 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
           <p class="how"><span class="desktop">按 ← → 或 A / D 切换赛道，也可点击两侧。按 P 暂停。</span><span class="mobile">点按或左右滑动切换赛道。</span>角色会自动瞄准并射击。</p>
         </div>
         <div id="stats" hidden><p id="result"></p><strong id="points"></strong><p id="recordText"></p></div>
-        <button class="gold infinite" id="carry" hidden>继续无尽 · 第 6 波</button>
+        <button class="gold infinite" id="submitScore" aria-haspopup="dialog" hidden><svg><use href="#cup"/></svg>提交成绩</button>
         <button class="gold" id="primary"></button>
         <button id="back" class="back">返回首页</button>
       </section>
@@ -2560,52 +2621,7 @@ function rewardArt(ctx,type,tier,x,y,size,t,form) {
 }
 
 function hitReward(item,points,x) {
-  if(state.endless) return Endless.hit(item,points,x)
-  item.points+=points
-  item.flash=.095
-  const previous=item.tier
-  const top=forms[item.type].length-1
-  while(item.tier<top && item.points>=thresholds[item.tier+1]) item.tier++
-  if(item.tier===previous) {
-    burst(x,item.y,quality[item.tier],2,57)
-    return
-  }
-  item.pulse=.42
-  burst(lanes[1],item.y-35,quality[item.tier],21,205)
-  const pitch=[0,494,587,659,784,880,1047][item.tier]
-  jingle([pitch,pitch*1.5])
-  announce('进化为'+forms[item.type][item.tier])
-}
-
-function collect(item) {
-  const s=state
-  if(s.endless) return Endless.claim(item)
-  const {type,tier,points}=item
-  // A classic victory can carry the best settled progress into wave six.
-  s.peaks[type]=Math.max(s.peaks[type]||0,points)
-  const {name,color}=rewardInfo(item)
-  s.score+=points
-  let detail=name
-  if(type==='team') {
-    s.allies+=2**tier
-  } else if(type==='defense') {
-    if(tier===0) s.lives=Math.min(s.maxLives,s.lives+1)
-    if(tier===1) {
-      s.maxLives++
-      s.lives++
-    }
-    if(tier===2) s.shield+=2
-    if(tier===3) s.reflect+=3
-    if(tier===4) s.invincible=8
-  } else {
-    if(tier<s[type]) detail=name+'（已装备更高阶）'
-    s[type]=Math.max(s[type],tier)
-  }
-  s.receipt={text:detail,points,color,type,tier,life:1.45}
-  jingle([523,659,784,1047])
-  burst(lanes[1],claimLine,color,28,178)
-  announce('已领取'+detail+'，获得'+points+'分')
-  hud()
+  return Endless.hit(item,points,x)
 }
 
 function advanceRewards(dt) {
@@ -2615,15 +2631,10 @@ function advanceRewards(dt) {
     item.flash=Math.max(0,item.flash-dt)
     item.pulse=Math.max(0,item.pulse-dt)
   }
-  while(s.rewards.length && s.rewards[0].y>=claimLine) collect(s.rewards.shift())
+  while(s.rewards.length && s.rewards[0].y>=claimLine) Endless.claim(s.rewards.shift())
   const last=s.rewards[s.rewards.length-1]
   if(!last || last.y>=212) {
-    if(s.endless) {
-      s.rewards.push(Endless.deal(last?last.y-111:101))
-      return
-    }
-    const type=rewardOrder[s.nextReward++%rewardOrder.length]
-    s.rewards.push(reward(type,last?last.y-111:101))
+    s.rewards.push(Endless.deal(last?last.y-111:101))
   }
 }
 
@@ -4541,9 +4552,9 @@ const Endless=(()=>{
     s.endless.armyPower=firepower
     s.nextAlly=0
   }
-  function begin(carry) {
+  function begin() {
     const s=state
-    const progress=Object.fromEntries(rewardOrder.map(type=>[type,s.peaks[type]||0]))
+    const progress=Object.fromEntries(rewardOrder.map(type=>[type,0]))
     s.endless={
       progress,absent:Object.fromEntries(rewardOrder.map(type=>[type,0])),lastType:'weapon',
       forms:{},growth:[0,0,0,0,0],strike:null,elementTimer:0,slow:0,nextTone:0,
@@ -4551,35 +4562,11 @@ const Endless=(()=>{
       combos:[],traces:[],traceTimes:{},nextSpark:0,nextRain:0,nextRay:0,nextMetal:0,volley:0,nextCore:0,coreIndex:0
     }
     army(s)
-    if(carry) {
-      // Apply each family's banked evolution levels once. Keep the actual classic loadout.
-      for(const points of Object.values(progress)) {
-        const earned=rank(points)
-        const gains=[0,0,0,0,0]
-        for(let i=0;i<earned;i++) improve(gains)
-        gains.forEach((n,i)=>s.endless.growth[i]+=n)
-      }
-    }
     Arsenal.refresh(s)
-    if(carry) {
-      if(s.peaks.defense!==undefined) s.endless.guard=Math.min(forms.defense.length-1,rank(progress.defense))
-      s.endless.cleared=5
-      // Retain the visible queue and its unclaimed points. Historical points are not scored again.
-      s.rewards=s.rewards.map(item=>{
-        const card=makeCard(item.type,item.y)
-        evolve(card,item.points)
-        return card
-      })
-      s.endless.lastType=s.rewards[s.rewards.length-1].type
-      s.victory=0
-      s.fx=[]
-      nextWave()
-    } else {
-      s.rewards=[makeCard('weapon',416,'gold'),deal(305),deal(194)]
-      s.enemies=[]
-      s.endless.round=Invasion.round(s)
-      Invasion.open(s)
-    }
+    s.rewards=[makeCard('weapon',416,'gold'),deal(305),deal(194)]
+    s.enemies=[]
+    s.endless.round=Invasion.round(s)
+    Invasion.open(s)
   }
   function evolve(item,points) {
     item.points+=points
@@ -5647,15 +5634,168 @@ function makeStage(canvas) {
   return {resize, draw}
 }
 </script>
+  <script>const BOARD_URL='https://dual-rush-scores-0818.tutask8537.chatgpt.site/api/scores'</script>
+  <script>
+// The board opens from the home screen or with a snapshot of one finished run.
+const Leaderboard=(()=>{
+  const dialog=document.createElement('dialog')
+  dialog.id='leaderboard'
+  dialog.setAttribute('aria-labelledby','boardTitle')
+  dialog.innerHTML=`
+    <div class="boardTop">
+      <svg aria-hidden="true"><use href="#cup"/></svg>
+      <h2 id="boardTitle">无尽好友榜</h2>
+      <button id="boardClose" aria-label="关闭排行榜" autofocus>
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h3v2h2v2h2V3h2V1h3v3h-2v2H9v2h2v2h2v3h-3v-2H8V9H6v2H4v2H1v-3h2V8h2V6H3V4H1z"/></svg>
+      </button>
+    </div>
+    <form id="boardForm" hidden>
+      <p id="boardRun"></p>
+      <div>
+        <input id="boardName" aria-label="昵称" aria-describedby="boardPrivacy" placeholder="昵称（1–10 字）" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="boardSubmit" class="gold">提交成绩</button>
+      </div>
+      <p id="boardPrivacy">无需登录，提交后昵称和成绩将公开</p>
+    </form>
+    <p id="boardFeedback" role="status" hidden></p>
+    <div class="boardBar">
+      <span id="boardRule">先比波次，同波再比得分<br>同名只保留最佳成绩，显示前 20 名</span>
+      <button id="boardRefresh">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v2h2V1h2v6H9V5h2V4H5v2H3v5h2v2h6v-2h2V9h2v3h-2v2h-2v1H5v-1H3v-2H1V5h2V3h2z"/></svg>刷新
+      </button>
+    </div>
+    <div class="boardTable">
+      <div class="boardLabels"><span>排名</span><span>昵称</span><span>波次</span><span>得分</span></div>
+      <div id="boardNotice" role="status">
+        <svg aria-hidden="true"><use href="#invader"/></svg>
+        <span id="boardMessage"></span>
+      </div>
+      <ol id="boardRows"></ol>
+    </div>`
+  document.getElementById('arena').append(dialog)
+  const get=id=>dialog.querySelector('#'+id)
+  const form=get('boardForm'),input=get('boardName'),submit=get('boardSubmit')
+  const rows=get('boardRows'),notice=get('boardNotice'),feedback=get('boardFeedback')
+  let session
+
+  async function request(run) {
+    const url=new URL(BOARD_URL,document.baseURI)
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),12000)
+    const options={credentials:'omit',cache:'no-store',signal:controller.signal}
+    if(run) {
+      options.method='POST'
+      options.headers={'Content-Type':'application/json'}
+      options.body=JSON.stringify(run)
+    } else url.searchParams.set('mode','endless')
+    try {
+      const response=await fetch(url,options)
+      const data=await response.json()
+      if(!response.ok || !Array.isArray(data.entries)) return {error:data.error||'排行榜暂时不可用，请重试'}
+      return data
+    } catch {
+      return {error:run?'未能确认提交结果，请刷新查看或重试':'暂时连不上排行榜，请检查网络后刷新'}
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  function render(data) {
+    rows.replaceChildren()
+    notice.hidden=!data.error && data.entries.length>0
+    get('boardMessage').textContent=data.error || '还没有人上榜，等你来挑战！'
+    if(data.error) return
+    for(const [i,item] of data.entries.entries()) {
+      const row=document.createElement('li')
+      if(session.name===item.name) row.className='boardMine'
+      const fields=[i+1,item.name,item.wave,String(item.score)]
+      for(const text of fields) {
+        const cell=document.createElement('span')
+        cell.textContent=text
+        row.append(cell)
+      }
+      if(fields[3].length>10) row.lastChild.className='longScore'
+      rows.append(row)
+    }
+    rows.scrollTop=0
+  }
+
+  function receipt() {
+    const s=session
+    form.hidden=!s.run || s.sent
+    submit.disabled=input.disabled=s.sending
+    submit.textContent=s.sending?'提交中…':'提交成绩'
+    feedback.hidden=!s.message
+    feedback.textContent=s.message||''
+    feedback.classList.toggle('boardError',!s.sent)
+  }
+
+  async function refresh() {
+    const s=session
+    const ticket=++s.ticket
+    rows.replaceChildren()
+    notice.hidden=false
+    get('boardMessage').textContent='正在读取排行榜…'
+    const data=await request()
+    if(dialog.open && s===session && ticket===s.ticket) render(data)
+  }
+
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    const s=session
+    if(!s.run || s.sent || s.sending) return
+    const name=input.value.trim()
+    const isValidName=/^[\p{Script=Han}A-Za-z0-9_ -]{1,10}$/u.test(name) && !name.includes('  ')
+    if(!isValidName) {
+      s.message='昵称限 1–10 字，可用中英文、数字、单个空格、- 和 _'
+      receipt()
+      input.focus()
+      return
+    }
+    s.message=''
+    s.sending=true
+    receipt()
+    const {wave,score}=s.run
+    const data=await request({name,mode:'endless',wave,score})
+    if(s!==session || !dialog.open) return
+    s.sending=false
+    if(data.error) s.message=data.error
+    else {
+      s.sent=true
+      s.name=name
+      const rank=data.rank?' · 提交时第 '+data.rank+' 名':''
+      s.message=name+' · '+(data.improved===false?'已保留最佳成绩':'提交成功')+rank
+      try {localStorage.setItem('dual-rush-name',name)} catch {}
+      s.ticket++
+      render(data)
+    }
+    receipt()
+  }
+  get('boardRefresh').onclick=refresh
+  get('boardClose').onclick=()=>dialog.close()
+
+  function open(run=null) {
+    if(dialog.open) return
+    session={run,ticket:0,sending:false,sent:false}
+    input.value=''
+    try {input.value=localStorage.getItem('dual-rush-name')||''} catch {}
+    if(run) get('boardRun').textContent='本局 · 第 '+run.wave+' 波 · '+run.score+' 分'
+    receipt()
+    dialog.showModal()
+    dialog.scrollTop=0
+    refresh()
+  }
+  return {open,get visible(){return dialog.open}}
+})()
+</script>
   <script>
 'use strict'
 const $ = id => document.getElementById(id)
 const stage = makeStage($('game'))
 const laneButtons = document.querySelectorAll('[data-lane]')
 const scoreString = n => String(n).padStart(6,'0')
-let best = 0, bestEndless = 0, bestWave = 0, audible = true
+let bestEndless = 0, bestWave = 0, audible = true
 try {
-  best=Number(localStorage.getItem('dual-rush-best')) || 0
   bestEndless=Number(localStorage.getItem('dual-rush-endless-best')) || 0
   bestWave=Number(localStorage.getItem('dual-rush-endless-wave')) || 0
   audible=localStorage.getItem('dual-rush-audio')!=='off'
@@ -5669,20 +5809,17 @@ function newGame() {
     score:0, wave:1, lives:3, maxLives:3, lane:0, x:lanes[0], heroY:514,
     weapon:0, ammo:-1, vehicle:-1, partner:-1, allies:0, shield:0, reflect:0, invincible:0,
     nextAlly:0, allyTimer:0, ammoTimer:0, motorTimer:0, partnerTimer:0, receipt:null,
-    hurt:0, blast:0, cooldown:0, kick:0, victory:0, elapsed:0, next:0, spawn:.33, nextReward:3,
-    shots:[], fx:[], peaks:{},
-    enemies:[monster(0,326,133,5,55),monster(1,241,90,3,55),monster(1,241,176,3,55),monster(2,158,133,9,55)],
-    rewards:[reward('weapon',416),reward('team',305),reward('ammo',194)]
+    hurt:0, blast:0, cooldown:0, kick:0, victory:0, elapsed:0, next:0, spawn:.33,
+    shots:[], fx:[], enemies:[], rewards:[]
   }
 }
 let state = newGame()
 function hud() {
   const s=state
   pixelLabel($('score'),scoreString(s.score))
-  pixelLabel($('best'),scoreString(s.endless?bestEndless:best))
-  pixelLabel($('wave'),s.endless?String(s.wave):s.wave+'/5')
-  $('waveLabel').textContent=s.endless?'无尽':'波次'
-  $('gun').textContent=s.endless?Endless.name('weapon',s.weapon):forms.weapon[s.weapon]
+  pixelLabel($('best'),scoreString(bestEndless))
+  pixelLabel($('wave'),String(s.wave))
+  $('gun').textContent=Endless.name('weapon',s.weapon)
   const gun=s.endless?.forms.weapon
   const thumbnail=$('weaponIcon')
   thumbnail.hidden=!gun
@@ -5692,11 +5829,11 @@ function hud() {
     MorphArt.draw(ctx,gun,32,32,62,0)
     thumbnail.dataset.form=gun.model+gun.element
   }
-  const ammo=s.endless && s.ammo>=0?Endless.name('ammo',s.ammo):forms.ammo[s.ammo]
+  const ammo=s.ammo>=0?Endless.name('ammo',s.ammo):''
   $('squad').textContent=(s.allies+1)+' 人 · '+(ammo||'基础弹')
-  $('waveBest').textContent=bestWave?'纪录 '+bestWave+' 波':'火力觉醒 · 无限进化'
+  $('waveBest').textContent=bestWave?'纪录 '+bestWave+' 波':'无尽模式 · 无限进化'
   $('score').classList.toggle('long',s.score>=1000000)
-  $('best').classList.toggle('long',s.endless && bestEndless>=1000000)
+  $('best').classList.toggle('long',bestEndless>=1000000)
   const hearts=$('hearts')
   hearts.setAttribute('aria-label','剩余生命 '+s.lives)
   while(hearts.childElementCount<s.maxLives) hearts.append(hearts.firstElementChild.cloneNode(true))
@@ -5759,9 +5896,9 @@ function burst(x,y,color,n,speed) {
 function destroy(m) {
   const points=[80,50,150,2000][m.kind]
   state.score+=points
-  if(state.endless) Invasion.death(state,m)
+  Invasion.death(state,m)
   if(m.kind===3) {
-    const hasOtherBoss=state.endless && state.enemies.some(t=>t!==m && t.kind===3 && t.hp>0)
+    const hasOtherBoss=state.enemies.some(t=>t!==m && t.kind===3 && t.hp>0)
     if(hasOtherBoss) {
       burst(m.x,m.y,'#ffd939',34,273)
       caption('+2000',m.x,m.y,'#ffed69',28)
@@ -5779,61 +5916,37 @@ function destroy(m) {
   burst(m.x,m.y,colors[m.kind],20,180)
   caption('+'+points,m.x,Math.max(173,m.y-6),'#ffd949',19)
 }
-// A row consists of one heavy target, one imp, or two small slimes.
-const waves=[
-  [0,1,0,2,1,0,1,2],
-  [0,1,1,2,0,2,1,0,2,1,2],
-  [1,2,1,0,2,2,1,2,0,1,2,2,1],
-  [2,1,0,2,1,2,2,1,2,0,2,1,2,2],
-  [1,2,0,2,1,2,1,2,3]
-]
 const hpScale=[1,2.1,3.6,5.7,6.4]
 const speeds=[55,64,74,86,94]
 const intervals=[1.54,1.35,1.16,1.03,1]
 function nextRow() {
   const s=state
-  const wave=s.wave-1
-  const round=s.endless?.round
-  const rows=round?round.rows:waves[wave]
+  const round=s.endless.round
+  const rows=round.rows
   if(s.next===rows.length) {
     if (s.enemies.length) return
-    if(s.endless) return Endless.nextWave()
-    s.wave++
-    s.next=0
-    s.spawn=.55
-    const text='第 '+s.wave+' 波'
-    caption(text,240,290,'#ffea77',35,1.16)
-    jingle([523,784])
-    announce(text)
-    hud()
-    return
+    return Endless.nextWave()
   }
   const kind=rows[s.next]
   const boss=kind===3
   if(boss && s.enemies.length) return
   s.next++
   if(boss) {
-    caption(round?.double?'双王降临':'首领来袭',240,288,'#ff707e',36,1.25)
+    caption(round.double?'双王降临':'首领来袭',240,288,'#ff707e',36,1.25)
     jingle([294,196,147])
     announce('首领来袭')
   }
-  if(round) return Invasion.spawn(s,kind)
-  const hp=boss?280:Math.round([5,3,9][kind]*hpScale[wave])
-  const positions=kind===1?[90,176]:[lanes[0]]
-  for(const x of positions) s.enemies.push(monster(kind,80,x,hp,boss?46:speeds[wave]))
-  s.spawn=intervals[wave]
+  return Invasion.spawn(s,kind)
 }
 function advance(dt) {
   const s=state
   s.spawn-=dt
   if(s.spawn<=0) nextRow()
   for(const m of s.enemies) {
-    if(s.endless) {
-      if(m.hp<=0) continue
-      Endless.status(m,dt)
-      if(s.victory>0) return
-      Invasion.step(s,m,s.endless.slow>0?dt*.55:dt)
-    } else m.y+=m.speed*dt
+    if(m.hp<=0) continue
+    Endless.status(m,dt)
+    if(s.victory>0) return
+    Invasion.step(s,m,s.endless.slow>0?dt*.55:dt)
     m.flash=Math.max(0,m.flash-7*dt)
     if(m.hp<=0 || m.y+(m.size||sizes[m.kind])*.39<claimLine) continue
     m.hp=0
@@ -5842,7 +5955,7 @@ function advance(dt) {
       let effect='无敌'
       if(s.invincible<=0 && s.reflect>0) {
         s.reflect--
-        const reflectDamage=s.endless?30*(1+.15*s.endless.guard):30
+        const reflectDamage=30*(1+.15*s.endless.guard)
         effect='反伤'
         for(const other of s.enemies) {
           if(other.hp>0 && other.y>112) damageMonster(other,reflectDamage)
@@ -5851,7 +5964,7 @@ function advance(dt) {
         s.shield--
         effect='格挡'
       }
-      if(s.endless) Endless.block(s)
+      Endless.block(s)
       burst(m.x,m.y,'#7eeaff',22,145)
       caption(effect,m.x,476,'#7eeaff',22)
       tone(360,825,.19,.045,'sine')
@@ -5865,7 +5978,7 @@ function advance(dt) {
     hud()
     announce('剩余 '+s.lives+' 颗心')
     if(s.lives<=0) {
-      finish(false)
+      finish()
       return
     }
   }
@@ -5883,59 +5996,11 @@ const guns=[
   {delay:.12,  damage:3, ports:[0], effect:'electric'},
   {delay:.11,  damage:4, ports:[0], effect:'doom'}
 ]
-function shoot(dx,dy,damage,effect='round') {
-  const s=state
-  const shot={x:s.x+dx,y:s.heroY+dy,lane:s.lane,damage,effect}
-  if(effect==='laser' && !s.lane) shot.hit=new Set()
-  s.shots.push(shot)
-}
-function fire() {
-  const s=state
-  const gun=guns[s.weapon]
-  for(const offset of gun.ports) shoot(offset,offset?-23:-43,gun.damage,gun.effect)
-  s.kick=.085
-  s.cooldown=gun.delay
-  tone(s.weapon>=3?840:680,150,.064,.028,'triangle')
-}
-function extraFire(dt) {
-  const s=state
-  s.allyTimer-=dt
-  s.ammoTimer-=dt
-  s.motorTimer-=dt
-  s.partnerTimer-=dt
-  if(s.x!==lanes[s.lane]) return
-  if(s.allies && s.allyTimer<=0) {
-    const member=formation(s.nextAlly,s.allies,s.partner>=0)
-    shoot(member.x,member.y-member.size*.4,1,'ally')
-    s.nextAlly=(s.nextAlly+1)%s.allies
-    s.allyTimer=2/s.allies
-  }
-  if(s.ammo>=0 && s.ammoTimer<=0) {
-    const count=[1,2,3,5,7,9,13][s.ammo]
-    for(let i=0;i<count;i++) {
-      const offset=i-(count-1)/2
-      const fan=s.ammo===5
-      const spacing=s.ammo===6?14:fan?12:9
-      shoot(offset*spacing,-36+Math.abs(offset)*(fan?4:0),1,fan?'fan':'volley')
-    }
-    s.ammoTimer=.52
-  }
-  if(s.vehicle>=0 && s.motorTimer<=0) {
-    shoot(0,-42,[1,2,3,5,7,10][s.vehicle],'rocket')
-    s.motorTimer=.76
-  }
-  if(s.partner>=0 && s.partnerTimer<=0) {
-    shoot(71,-47,s.partner+1,'partner')
-    s.partnerTimer=.58
-  }
-}
 function damageMonster(m,damage,shot) {
-  if(state.endless) {
-    if(!Invasion.hittable(m)) return
-    damage=Invasion.damage(state,m,damage,shot)
-  }
+  if(!Invasion.hittable(m)) return
+  damage=Invasion.damage(state,m,damage,shot)
   m.hp-=damage
-  const flash=!state.endless || m.flash<.12
+  const flash=m.flash<.12
   if(flash) {
     m.flash=.54
     burst(m.x,m.y+(m.size||sizes[m.kind])*.36,'#ffbd2b',3,93)
@@ -5944,48 +6009,6 @@ function damageMonster(m,damage,shot) {
     destroy(m)
     hud()
   }
-}
-function areaHit(shot,first) {
-  const s=state
-  const all=shot.effect==='doom'
-  for(const m of s.enemies) {
-    const inRange=all || Math.abs(m.y-first.y)<120
-    if(m!==first && m.hp>0 && m.y>112 && inRange) {
-      s.fx.push({arc:true,x:first.x,y:first.y,x2:m.x,y2:m.y,life:.14,dx:0,dy:0})
-      damageMonster(m,shot.damage)
-    }
-  }
-  if(all) s.blast=.11
-}
-function resolveShots(dt) {
-  const s=state
-  for(const p of s.shots) {
-    p.y-=dt*895
-    if(p.lane===1) {
-      const item=s.rewards[0]
-      const gap=p.y-item.y
-      p.x+=(lanes[1]-p.x)*Math.min(1,dt*2.76)
-      if(gap>0) continue
-      p.spent=true
-      hitReward(item,2*p.damage,p.x)
-      continue
-    }
-    const m=s.enemies.find(t=>{
-      const isAhead=t.y>=(t.kind===3?167:142) && t.y<=p.y+4
-      return isAhead && t.hp>0 && !p.hit?.has(t)
-    })
-    if(!m) continue
-    const distance=p.y-m.y-sizes[m.kind]*.36
-    p.x+=(m.x-p.x)*Math.min(1,895*dt/Math.max(1,distance+895*dt))
-    if(distance>0) continue
-    if(p.hit) p.hit.add(m)
-    else p.spent=true
-    damageMonster(m,p.damage)
-    if(s.victory>0) return
-    if(p.effect==='electric'||p.effect==='doom') areaHit(p,m)
-  }
-  s.shots=s.shots.filter(p=>!p.spent && p.y>105)
-  s.enemies=s.enemies.filter(m=>m.hp>0)
 }
 function tick(dt) {
   const s=state
@@ -6008,26 +6031,17 @@ function tick(dt) {
   s.fx=s.fx.filter(p=>p.life>0)
   if(s.victory>0) {
     s.victory-=dt
-    if(s.victory<=0) {
-      if(s.endless) Endless.nextWave()
-      else finish(true)
-    }
+    if(s.victory<=0) Endless.nextWave()
     return
   }
-  if(s.endless) Endless.heal(s,dt)
+  Endless.heal(s,dt)
   advance(dt)
   if(mode!=='playing' || s.victory>0) return
   const dx=lanes[s.lane]-s.x
   s.x+=Math.sign(dx)*Math.min(1350*dt,Math.abs(dx))
-  if(s.endless) {
-    Arsenal.tick(s,dt)
-    if(s.victory>0) return
-    return Arsenal.resolve(s,dt)
-  }
-  s.cooldown-=dt
-  if (s.cooldown<=0 && s.x===lanes[s.lane]) fire()
-  extraFire(dt)
-  resolveShots(dt)
+  Arsenal.tick(s,dt)
+  if(s.victory>0) return
+  return Arsenal.resolve(s,dt)
 }
 
 const isMatch = () => mode==='playing'||mode==='paused'
@@ -6062,22 +6076,6 @@ function showEndlessLoadout(s) {
   $('runInfo').textContent=['第 '+s.wave+' 波 · '+e.round.title+' · 最远 '+Math.max(bestWave,s.wave)+' 波',
     detail,stats,hits,combos,troops.join('　'),buffs.join('　')].filter(Boolean).join('\n')
 }
-function showLoadout() {
-  const s=state
-  if(s.endless) return showEndlessLoadout(s)
-  const items=[
-    ['武器',forms.weapon[s.weapon]],['队伍',(1+s.allies)+' 人'],
-    ['弹幕',forms.ammo[s.ammo]],['载具',forms.vehicle[s.vehicle]],
-    ['伙伴',forms.partner[s.partner]],['防御',defenseText(s)]
-  ]
-  $('loadout').replaceChildren(...items.map(([title,value])=>{
-    const row=document.createElement('div')
-    const name=document.createElement('span')
-    name.textContent=title
-    row.append(name,value||'暂无')
-    return row
-  }))
-}
 function defenseText(s) {
   if(s.invincible>0) return '无敌 '+Math.ceil(s.invincible)+'s'
   if(s.reflect>0) return '反伤 ×'+s.reflect
@@ -6090,9 +6088,8 @@ function display() {
   const help=mode==='help'
   const paused=mode==='paused'
   const modal=!playing && !ready
-  const result=mode==='won'||mode==='lost'
+  const result=mode==='lost'
   document.body.classList.toggle('playing',playing)
-  document.body.classList.toggle('endless',!!state.endless)
   $('start').hidden=!ready
   $('freeze').hidden=!playing
   $('dock').hidden=!(isMatch() || result)
@@ -6101,14 +6098,13 @@ function display() {
   $('guide').hidden=!help
   $('stats').hidden=!result
   $('loadout').hidden=!paused
-  $('runInfo').hidden=!(state.endless && paused)
-  $('carry').hidden=mode!=='won'
-  if(paused) showLoadout()
-  $('trophy').toggleAttribute('hidden',mode!=='won')
+  $('runInfo').hidden=!paused
+  $('submitScore').hidden=!result
+  if(paused) showEndlessLoadout(state)
   $('back').hidden=help
   $('help').hidden=result
   if (modal) {
-    $('heading').textContent=({paused:'游戏暂停',help:'玩法说明',won:'突围成功',lost:'防线失守'})[mode]
+    $('heading').textContent=({paused:'游戏暂停',help:'玩法说明',lost:'防线失守'})[mode]
     $('primary').textContent=help?'知道了':paused?'继续游戏':'再来一局'
     $('primary').focus({preventScroll:true})
     $('panel').scrollTop=0
@@ -6116,23 +6112,15 @@ function display() {
   hud()
   stage.draw(state,homeScene(),clock)
 }
-function start(endless=false) {
+function start() {
   enableAudio()
   jingle([392,523,784])
   state=newGame()
-  if(endless) Endless.begin(false)
+  Endless.begin()
   remaining=0
   mode='playing'
   display()
   announce('第 1 波，剩余 3 颗心')
-}
-function continueEndless() {
-  if(mode!=='won') return
-  enableAudio()
-  Endless.begin(true)
-  remaining=0
-  mode='playing'
-  display()
 }
 function saveEndless() {
   const previous=bestEndless
@@ -6144,27 +6132,13 @@ function saveEndless() {
   } catch {}
   return state.score>previous
 }
-function finish(win) {
-  if(state.endless) {
-    const record=saveEndless()
-    mode='lost'
-    $('result').textContent='无尽模式 · 第 '+state.wave+' 波 · '+(1+state.allies)+' 人'
-    pixelLabel($('points'),scoreString(state.score))
-    $('recordText').textContent='最远 '+bestWave+' 波 · '+(record?'新高分！':'最高分 '+scoreString(bestEndless))
-    jingle([294,220,165,110])
-    display()
-    return
-  }
-  const record=state.score>best
-  if(record) {
-    best=state.score
-    try { localStorage.setItem('dual-rush-best',String(best)) } catch {}
-  }
-  mode=win?'won':'lost'
-  $('result').textContent=win?'守住全部 5 波 · 用时 '+Math.round(state.elapsed)+' 秒':'第 '+state.wave+' / 5 波 · '+forms.weapon[state.weapon]
+function finish() {
+  const record=saveEndless()
+  mode='lost'
+  $('result').textContent='无尽模式 · 第 '+state.wave+' 波 · '+(1+state.allies)+' 人'
   pixelLabel($('points'),scoreString(state.score))
-  $('recordText').textContent=record?'新纪录！':'最高分  '+scoreString(best)
-  jingle(win?[523,659,784,1047,784,1047,1319]:[294,220,165,110])
+  $('recordText').textContent='最远 '+bestWave+' 波 · '+(record?'新高分！':'最高分 '+scoreString(bestEndless))
+  jingle([294,220,165,110])
   display()
 }
 function pause() {
@@ -6183,7 +6157,7 @@ function guide() {
 function primary() {
   if(mode==='help') guide()
   else if(mode==='paused') pause()
-  else start(!!state.endless)
+  else start()
 }
 function switchTo(lane) {
   const canSwitch=mode==='playing' && state.victory<=0 && lane!==state.lane
@@ -6206,9 +6180,10 @@ $('sound').onclick=()=>{
   if (audible) jingle([523,784])
   soundIcon()
 }
-$('go').onclick=()=>start()
-$('endless').onclick=()=>start(true)
-$('carry').onclick=continueEndless
+$('go').onclick=start
+$('openBoard').onclick=()=>Leaderboard.open()
+$('submitScore').onclick=()=>Leaderboard.open({wave:state.wave,score:state.score})
+if(location.hash==='#leaderboard') Leaderboard.open()
 $('freeze').onclick=pause
 $('primary').onclick=primary
 $('help').onclick=guide
@@ -6232,7 +6207,7 @@ $('game').addEventListener('pointermove',e=>{
   if($('game').hasPointerCapture(e.pointerId)) point(e)
 })
 document.addEventListener('keydown',e=>{
-  if(e.metaKey || e.ctrlKey || e.altKey) return
+  if(Leaderboard.visible || e.metaKey || e.ctrlKey || e.altKey) return
   if(e.code==='Escape' || e.code==='KeyP') {
     if (e.repeat) return
     if(mode==='help') guide()
