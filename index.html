@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111036">
-  <title>双线突围 V4.1 · 火力觉醒</title>
+  <title>双线突围 V5.1 · 万象火力</title>
   <style>
 :root {
   color-scheme:dark;
@@ -176,6 +176,31 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
   #guide {font-size:min(4cqw,2.6cqh)}
   #guide p {line-height:1.38}
 }
+
+/* Attack catalogue inside the existing help screen */
+#openAtlas,#atlas button {background:#2a295b;color:#f3efff;border:2px solid #62599b;clip-path:var(--corner);font-weight:800}
+#openAtlas {margin-top:.8em;width:100%;padding:.65em;color:#ffe082}
+#atlas {margin:auto;width:min(94vw,435px);max-width:none;max-height:94dvh;overflow:auto;background:linear-gradient(#2b2856,#12132e);border:3px solid #8883cb;padding:14px;color:#fff;text-align:center;touch-action:pan-y;overscroll-behavior:contain;font-size:15px}
+#atlas::backdrop {background:#050518da}
+.atlasTop,#atlasTabs,#atlasBody,#atlasGrades {display:flex;align-items:stretch;gap:7px}
+.atlasTop {align-items:center;justify-content:space-between}
+#atlasTitle {font-size:22px}
+#atlasClose {width:35px;height:35px}
+#atlasTabs,#atlasBody,#atlasGrades {margin-top:10px}
+#atlasTabs button,#atlasGrades button {flex:1;padding:8px 0}
+#atlasGrades:not([hidden]) {display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#atlasGrades button {padding:5px 0;font-size:14px}
+@media(max-height:620px){#atlas {padding:10px} #atlasBody {height:268px;min-height:268px} #atlasInfo {font-size:12px}}
+#atlasBody {height:min(45dvh,382px);min-height:270px}
+#atlasScene {width:48%;object-fit:contain;image-rendering:pixelated;background:#100e2c;border:2px solid #454478}
+#atlasList {flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5px;overflow:auto;touch-action:pan-y;grid-auto-rows:1fr}
+#atlasList:has(:nth-child(9):last-child) {grid-template-columns:1fr;gap:3px}
+#atlasList:has(:nth-child(9):last-child) button {min-height:26px}
+#atlasList button {color:var(--tone);font-size:14px;min-height:30px}
+#atlas button:hover,#openAtlas:hover {filter:brightness(1.25)}
+#atlas button[aria-pressed=true] {border-color:#ffc952;background:#513e74;color:#fff8c3;box-shadow:inset 0 -3px #322344}
+#atlasName {font-size:20px;font-weight:900;margin:10px 0 4px}
+#atlasInfo {font-size:13px;color:#d5d4fb}
 </style>
   <style>
 #leaderboard {
@@ -311,7 +336,7 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
     </div>
     <section id="start">
       <div id="modes">
-        <button class="gold" id="go"><span><svg><use href="#play"/></svg>开始游戏</span><small id="waveBest">无尽模式 · 无限进化</small></button>
+        <button class="gold" id="go"><span><svg><use href="#play"/></svg>开始游戏</span><small id="waveBest">V5.1 · 万象火力</small></button>
         <button class="gold infinite" id="openBoard" aria-haspopup="dialog"><span><svg><use href="#cup"/></svg>好友榜</span><small>在线排名 · 前 20 名</small></button>
       </div>
       <p class="instructions desktop"><kbd>←</kbd><kbd>→</kbd> <i>/</i> <kbd>A</kbd><kbd>D</kbd> 切换赛道 <em>·</em> 自动射击</p>
@@ -331,14 +356,17 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
         <div id="loadout" hidden></div>
         <div id="runInfo" hidden></div>
         <div id="guide" hidden>
+          <button id="openAtlas" aria-haspopup="dialog">✦ 攻击图鉴 · 预览 12 系与融合技</button>
           <h3 class="red"><svg><use href="#invader"/></svg>左路 · 消灭怪物</h3>
           <p>漏怪扣一颗心，每 5 波出现首领。首领越线即失败，击败后继续下一波。</p>
           <h3 class="blue"><svg><use href="#power"/></svg>右路 · 射击进化</h3>
           <p>每点伤害积 2 分，换道保留分数。奖励到蓝线自动领取。暂停可看装备。</p>
-          <h3 class="violet"><svg><use href="#infinity"/></svg>无尽 · 继承同类进度</h3>
-          <p>每次跨阶自动随机变形，分数和形态在本局继承。黄金双倍，双生两件同进化，彩虹额外加属性。</p>
-          <h3 class="blue"><svg><use href="#power"/></svg>无尽 · 火力觉醒</h3>
-          <p>射速、弹量、弹径、穿透和反弹无限成长，搭配可自动觉醒 7 种能力。青光贯穿，粉光反弹，红色虚线预警突袭。</p>
+          <h3 class="violet">攻击形态 · 同时生效</h3>
+          <p>主角在左路自动释放已领取的形态。同系累积升级，不同系共存。匹配的两系达到稀有后自动融合。</p>
+          <h3 class="violet"><svg><use href="#infinity"/></svg>军团 · 独立攻击</h3>
+          <p>坦克轰炸、飞机扫射、召唤物追敌。你去右路时，军团仍在左路作战。击败首领后主武器自动变形。</p>
+          <h3 class="blue"><svg><use href="#power"/></svg>进阶 · 全部为攻击奖励</h3>
+          <p>每张新卡从零积分开始，已领取的强化持续累加。黄金积分翻倍，双生同升两项，彩虹升阶送强化，奇迹奖励翻倍。</p>
           <p class="how"><span class="desktop">按 ← → 或 A / D 切换赛道，也可点击两侧。按 P 暂停。</span><span class="mobile">点按或左右滑动切换赛道。</span>角色会自动瞄准并射击。</p>
         </div>
         <div id="stats" hidden><p id="result"></p><strong id="points"></strong><p id="recordText"></p></div>
@@ -348,6 +376,16 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
       </section>
     </div>
     <div class="sr" role="status" aria-live="polite" id="status"></div>
+    <dialog id="atlas" aria-labelledby="atlasTitle">
+      <div class="atlasTop"><h2 id="atlasTitle">攻击图鉴</h2><button id="atlasClose" aria-label="关闭图鉴">✕</button></div>
+      <div id="atlasTabs"><button>攻击形态</button><button>融合觉醒</button></div>
+      <div id="atlasBody">
+        <canvas id="atlasScene" width="444" height="900"></canvas>
+        <div id="atlasList"></div>
+      </div>
+      <p id="atlasName"></p><p id="atlasInfo"></p>
+      <div id="atlasGrades"><button>普通</button><button>优秀</button><button>稀有</button><button>史诗</button><button>传说</button><button>神话</button><button>超越</button><button>永恒</button></div>
+    </dialog>
   </main>
   <script>
 // Pixel skyline. Redraw only when the viewport changes.
@@ -2585,41 +2623,6 @@ const Advanced = (() => {
   <script>
 // A reward's y coordinate is its leading (bottom) edge.
 const claimLine = 501
-const thresholds = [0,10,30,60,100,200,400]
-const quality = ['#e2ebff','#72ff99','#53caff','#d086ff','#ffb746','#ff667c','#fff383']
-const forms = {
-  weapon:['手枪','冲锋枪','双管机枪','加特林','激光炮','电磁炮','毁灭者'],
-  team:['增援1人','增援2人','增援4人','增援8人','增援16人','增援32人'],
-  ammo:['单发','双发','三发','五发','七发','扇形弹幕','全屏弹幕'],
-  vehicle:['摩托车','武装吉普','装甲车','坦克','战斗机甲','巨型机器人'],
-  partner:['小型无人机','战斗无人机','机械犬','自动炮塔','战斗直升机','空中战舰'],
-  defense:['恢复生命','生命上限','能量护盾','反伤护盾','无敌护盾']
-}
-const rewardOrder = Object.keys(forms)
-function reward(type,y) {
-  return {type,y,points:0,tier:0,flash:0,pulse:0}
-}
-function rewardInfo(item) {
-  if(item.special!==undefined) return Endless.info(item)
-  const names=forms[item.type]
-  const next=names[item.tier+1]
-  const base=thresholds[item.tier]
-  const target=thresholds[item.tier+1]
-  return {
-    name:names[item.tier],next,
-    color:quality[item.tier],
-    left:next?target-item.points:0,
-    fraction:next?(item.points-base)/(target-base):1
-  }
-}
-function rewardArt(ctx,type,tier,x,y,size,t,form) {
-  if(form) return MorphArt.draw(ctx,form,x,y,size,t)
-  tier=Math.min(tier,forms[type].length-1)
-  const motor=type==='vehicle' || type==='partner'
-  const sprite=motor?Motors:Gear
-  sprite.draw(ctx,type,tier,x,y,size,t)
-}
-
 function hitReward(item,points,x) {
   return Endless.hit(item,points,x)
 }
@@ -2635,21 +2638,6 @@ function advanceRewards(dt) {
   const last=s.rewards[s.rewards.length-1]
   if(!last || last.y>=212) {
     s.rewards.push(Endless.deal(last?last.y-111:101))
-  }
-}
-
-// Room for the pilot at the center, and the partner above the right wing.
-function formation(index,total,hasPartner) {
-  const height=hasPartner?55:100
-  const cols=Math.ceil(Math.sqrt(total*54/(2*height)))
-  const rows=Math.ceil(total/(2*cols))
-  const size=Math.min(37,Math.floor(54/cols),Math.floor(height/rows))
-  const rank=Math.floor(index/2)
-  const side=index%2===0?-1:1
-  return {
-    x:side*(48+(rank%cols+.5)*size),
-    y:47-(Math.floor(rank/cols)+.5)*size,
-    size
   }
 }
 </script>
@@ -3330,23 +3318,24 @@ const Invasion=(()=>{
   function round(s) {
     const wave=s.wave
     const age=Math.max(0,(wave-5)/5)
-    const lift=1+17*(1-Math.exp(-.16*Math.max(0,wave-2)))**2
-    // Match the rising volume of fire and the additional attacks from awakenings.
-    const pressure=1+.8*Math.max(0,wave-2)**2
-    const growth=1.63**age*(1+20*(1-Math.exp(-age*.55))**2)
+    const growth=2.45**age*1.92**Math.max(0,wave-7)
+    const pressure=1+.082*Math.max(0,wave-2)**2
     const pace=1+.32*(1-Math.exp(-.16*age))
     const boss=wave%5===0
     const double=boss && wave>=10 && Math.random()<.36
     const frenzy=wave>=6 && Math.random()<.14
     const e=s.endless
     let title=pick(Object.keys(formations).filter(key=>key!==e.round?.formation))
-    if(wave===1) title='混乱入侵'
+    if(wave===1) title='前线遭遇'
+    else if(wave===2) title='狼群突袭'
+    else if(wave===3) title='装甲突袭'
     else if(wave>=6 && !e.swarm && Math.random()<.075) e.swarm=3
     if(e.swarm) {
       title='虫群奔袭'
       e.swarm--
     }
-    const pool=formations[title]
+    const early=[null,['hound','slime','ghost','bomb'],['hound','pack','slime','hound','bomb'],['guard','shield','hound','bomb','dragon']]
+    const pool=early[wave]||formations[title]
     const baseCount=[0,8,11,13,14][wave] || (boss?8:11+(wave-1)%5)
     const extra=wave>=4?Math.min(6,Math.floor(wave/4)):0
     const count=title==='巨兽围攻'?Math.ceil((baseCount+extra)*.75):baseCount+extra
@@ -3366,14 +3355,16 @@ const Invasion=(()=>{
     }
     if(title==='钢铁军团') rows[0].species='guard'
     if(boss) rows.push(3)
+    const rift=wave>=4 && Math.random()<.28
+    if(rift) rows[Math.floor(count*.5)].rift=true
     const event=double?'双王降临':frenzy?'全军狂暴':title
     return {
       rows,title:event,formation:title,double,frenzy,
-      scale:pressure*lift*(hpScale[wave-1]||6.4*growth*(1+age*.37)),
-      bossHP:Math.round(280*growth*lift*pressure),
-      speed:(speeds[wave-1]||94*pace)*(frenzy?1.17:1),
+      scale:pressure*([0,1.12,1.68,2.7,3.85,4.5][wave]||4.5*growth),
+      bossHP:Math.round(147*growth*pressure),
+      speed:([0,69,74,79,86,94][wave]||94*pace)*(frenzy?1.17:1),
       bossSpeed:46*pace,
-      delay:intervals[wave-1]||1/(1+.42*(1-Math.exp(-.2*age))),
+      delay:[0,1.08,1.05,1.04,1.03,1][wave]||1/(1+.42*(1-Math.exp(-.2*age))),
       elite:wave<4?0:.08+.32*(1-Math.exp(-.15*age))
     }
   }
@@ -3421,12 +3412,17 @@ const Invasion=(()=>{
   function spawn(s,row) {
     const r=s.endless.round
     if(row===3) {
+      add(s,'hound',64,116)
       if(r.double) {
         add(s,'boss',83,80)
         add(s,'boss',183,42)
       } else add(s,'boss',133,80)
       s.spawn=r.delay
       return
+    }
+    if(row.rift) {
+      caption('裂隙突袭',133,280,'#da8eff',20)
+      add(s,'worm',133,192,true)
     }
     const {species,champion}=row
     const pair=pairs[species]
@@ -3459,7 +3455,6 @@ const Invasion=(()=>{
     } else if(m.species==='priest') {
       for(const other of s.enemies) {
         if(other===m || other.hp<=0 || Math.abs(other.y-m.y)>210) continue
-        other.hp=Math.min(other.max,other.hp+other.max*.16)
         other.haste=1.9
         burst(other.x,other.y,'#8fff86',6,60)
       }
@@ -3569,13 +3564,13 @@ const Arsenal=(()=>{
     const old=!e.forms.weapon && guns[w]
     // Persistent upgrades are independent of the random body and element.
     e.stats={
-      rate:((old?1/old.delay:1/.132)+.46*w+rapid/13.2)*Endless.boost(1),
+      rate:((old?1/old.delay:1/.132)+.46*w+rapid/13.2),
       count:(old?old.ports.length:1)+Math.ceil((w+a)/2)+multi,
       size:6+1.15*w+.5*a+.06*heavy,
       speed:895+4*w+rapid*.22,
       pierce:Math.floor((w+a)/7)+through,
       bounce:Math.floor((w+a)/9)+ricochet,
-      damage:(old?old.damage:1+.11*w+.004*w*w)*Endless.boost(0)
+      damage:(old?old.damage:1+.11*w+.004*w*w)*(1+e.growth[8]/100)
     }
     const {rate,count,size,pierce,bounce}=e.stats
     const powers={
@@ -3704,6 +3699,8 @@ const Arsenal=(()=>{
     const count=stats.count
     e.volley++
     emit(s,{x:dx,y:-39},config,count,stats.damage,cycles)
+    const guided=e.growth[6]
+    if(guided) emit(s,{x:0,y:-33},{effect:'rocket',tracking:true,size:9},guided,stats.damage*.65,cycles)
     s.kick=.085
     if(s.elapsed>=e.nextTone) {
       tone(config.charged?340:680,140,.062,.027,'triangle')
@@ -3711,60 +3708,18 @@ const Arsenal=(()=>{
     }
   }
 
-  function support(s) {
-    const e=s.endless
-    const bonus=Endless.boost(0)
-    if(s.allies && s.allyTimer<=0) {
-      const model=e.forms.team?.model
-      const units=e.units
-      const pos=formation(s.nextAlly,units.length,s.partner>=0)
-      const salvo=model==='mech'?2:model==='summon'?3:1
-      const rate=Math.min(s.allies/2,model==='sniper'?4:model==='rocket'?6:16)
-      const power=e.armyPower*.5*(1+.065*e.teamTier)*bonus
-      const config={model,effect:'ally',pierce:model==='sniper'?3:0,explosive:model==='rocket',
-        tracking:model==='summon',size:model==='sniper'?10:5}
-      emit(s,{x:pos.x,y:pos.y-pos.size*.4},config,salvo,power/rate/salvo)
-      s.nextAlly=(s.nextAlly+1)%units.length
-      s.allyTimer=1/rate
-    }
-    if(s.ammo>=0 && s.ammoTimer<=0) {
-      const pattern=e.forms.ammo?.model
-      const count=pattern?2+s.ammo:[1,2,3,5,7,9,13][s.ammo]
-      const config={pattern,effect:'volley',tracking:pattern==='seek',pierce:pattern==='cross'?2:0}
-      emit(s,{x:0,y:-38},config,count,bonus*(1+.085*s.ammo))
-      s.ammoTimer=.52
-    }
-    if(s.vehicle>=0 && s.motorTimer<=0) {
-      const model=e.forms.vehicle?.model
-      const count=({heli:2,walker:2,carrier:5})[model]||1
-      const period=model==='heli'?.31:.76
-      const damage=model?1+s.vehicle**1.6:[1,2,3,5,7,10][s.vehicle]
-      const config={model,effect:'rocket',explosive:model==='tank',tracking:model==='carrier',pierce:model==='walker'?3:0,size:11}
-      emit(s,{x:0,y:-40},config,count,damage*bonus*period/(.76*count))
-      s.motorTimer=period
-    }
-    if(s.partner>=0 && s.partnerTimer<=0) {
-      const model=e.forms.partner?.model
-      const count=model==='swarm'?4:1
-      const config={model,effect:'partner',pierce:model==='wolf'?3:0,tracking:model==='swarm',
-        element:model==='wyvern'?'fire':model==='sprite'?'volt':null}
-      emit(s,{x:65,y:-47},config,count,(s.partner+1)*bonus/count)
-      s.partnerTimer=.58
-    }
-  }
-
   function tick(s,dt) {
-    s.allyTimer-=dt
-    s.ammoTimer-=dt
-    s.motorTimer-=dt
-    s.partnerTimer-=dt
+    Legion.tick(s,dt)
+    if(s.victory>0) return
+    Aspects.tick(s,dt)
+    if(s.victory>0) return
     s.cooldown-=dt
     if(s.x!==lanes[s.lane]) {
       s.cooldown=Math.max(0,s.cooldown)
       return
     }
     if(s.cooldown<0) primary(s)
-    support(s)
+
     if(s.lane) return
     const e=s.endless
     const dps=e.stats.rate*e.stats.count*e.stats.damage
@@ -3937,7 +3892,9 @@ const Arsenal=(()=>{
       trace(s,shaft?'shaft':'pierce',p.x,p.y,m.x,reach,p.size)
     }
     p.last=m
-    damageMonster(m,damage,p)
+    const crit=s.endless.growth[9]
+    p.crit=crit>0 && Math.random()<crit/(100+crit)
+    damageMonster(m,p.crit?damage*(2+crit/100):damage,p)
     if(s.victory>0) return
     Surge.impact(s,p,m,damage)
     if(p.through>0 && !returning) {
@@ -4340,9 +4297,29 @@ const Surge=(()=>{
         }
       }
     }
+    const splashPower=e.growth[5]
+    if(splashPower && p.main) {
+      const r=46+splashPower*.6
+      if(s.elapsed>=(e.nextBlast||0)) {
+        Legion.fx(s,'blast',m.x,m.y,.21,{r:Math.min(160,r),color:'#ff9b54'})
+        e.nextBlast=s.elapsed+.1
+      }
+      hitGroup(s,m,p,r,damage*(.38+splashPower*.002))
+    }
     if(p.explosive || p.effect==='doom') {
       const range=p.effect==='doom'?400:65+p.size
       hitGroup(s,m,p,range,damage*.47)
+    }
+    const fragments=e.growth[7]
+    if(fragments && p.main && !p.reflected && !p.split) {
+      p.split=true
+      const others=s.enemies.filter(t=>t!==m && Arsenal.visible(t))
+      if(!others.length && Arsenal.visible(m)) others.push(m)
+      const n=Math.min(others.length,fragments)
+      for(let i=0;i<n;i++) {
+        const count=Math.floor((i+1)*fragments/n)-Math.floor(i*fragments/n)
+        s.shots.push({fragment:others[i],x:m.x+(i%2?35:-35),y:m.y+20,lane:0,size:7,speed:675,effect:'split',damage:damage*.28*count})
+      }
     }
     if(p.pattern==='burst' && !p.reflected) {
       for(const target of s.enemies) {
@@ -4385,334 +4362,962 @@ const Surge=(()=>{
 })()
 </script>
   <script>
+// Independent attacks use left-lane coordinates, even during a lane change.
+const Legion=(()=>{
+  const types={
+    tank:['重型坦克','重炮轰炸','vehicle','tank',1.55],
+    heli:['直升机','双翼扫射','vehicle','heli',.22],
+    bomber:['轰炸机','沿路投弹','vehicle','heli',5],
+    summon:['召唤师','唤狼扑咬','team','summon',3],
+    bike:['摩托车','高速点射','vehicle','tank',.14],
+    jeep:['武装吉普','旋转机炮','vehicle','tank',.4],
+    mech:['战斗机甲','近身砸击','vehicle','walker',.95],
+    carrier:['航母','舰机突击','vehicle','carrier',1.8],
+    orbit:['轨道卫星','定位光束','weapon','satellite',2.6],
+    sniper:['狙击手','锁定强敌','team','sniper',1.7],
+    rocket:['火箭兵','火箭爆破','team','rocket',1.3],
+    gunner:['突击兵','三连射','team','infantry',.68],
+    frost:['冰法师','冰晶碎裂','team','summon',1.24],
+    storm:['雷法师','闪电连锁','partner','sprite',1.2],
+    flame:['火法师','火海灼烧','partner','wyvern',1.7],
+    turret:['工程师','架设炮塔','team','mech',.36],
+    blade:['刺客','追斩残血','weapon','saw',.87]
+  }
+  const beasts=['幽狼','双狼','骷髅','骑士','巨人','恶魔','飞龙','异界军团']
+  const elements=['烈焰','雷霆','集束']
+  function action(c) {
+    const k=c.type,t=c.tier
+    if(k==='summon') return (t>=4?elements[c.variant]:'')+beasts[Math.min(t,7)]+'突袭'
+    if(k==='tank') return t>=4?elements[c.variant]+'双炮':t>=3?'双管连爆':t>=2?'双炮齐射':t?'扩大爆破':'重炮轰炸'
+    if(k==='heli' && t>=2) return t>=4?elements[c.variant]+'导弹':'扫射＋导弹'
+    if(k==='bomber' && t>=4) return elements[c.variant]+'轰炸'
+    return types[k][1]
+  }
+  function enlist(s,c,n) {
+    const e=s.endless,k=c.type
+    const u=e.force[k]||={type:k,level:0,tier:-1,timer:0,fired:-10}
+    u.level+=n
+    u.arrival=s.elapsed
+    if(c.tier>=u.tier) {
+      u.tier=c.tier
+      u.variant=c.variant
+    }
+    e.totals[types[k][0]]??=0
+  }
+  function fx(s,kind,x,y,life,extra={}) {
+    if(extra.target) {
+      extra.x2=extra.target.x
+      extra.y2=extra.target.y
+    }
+    s.endless.effects.push({kind,x,y,life,total:life,...extra})
+  }
+  const range=(m,x,y)=>Math.hypot(m.x-x,m.y-y)
+  const targets=s=>s.enemies.filter(Arsenal.visible).sort((a,b)=>b.y-a.y)
+  function strike(m,u,power) {
+    if(!m) return
+    damageMonster(m,power,{source:types[u.type][0],pierce:u.type==='sniper'})
+  }
+  function blast(s,u,x,y,r,power,color='#ff883c') {
+    fx(s,'blast',x,y,.38,{r,color})
+    s.endless.shake=Math.max(s.endless.shake,.12)
+    for(const m of targets(s)) if(range(m,x,y)<r+m.size*.3) strike(m,u,power)
+  }
+  function chain(s,u,x,y,power) {
+    for(const m of targets(s).slice(0,4)) {
+      s.fx.push({arc:true,x,y,x2:m.x,y2:m.y,life:.14,dx:0,dy:0})
+      strike(m,u,power)
+      x=m.x
+      y=m.y
+    }
+  }
+  function bonus(s,u,x,y,p) {
+    if(u.tier<4) return
+    if(!u.variant) fx(s,'fire',x,y,1.5,{p:p*.23,u,next:0})
+    else if(u.variant===1) chain(s,u,x,y,p*.36)
+    else for(const dx of [-43,43]) blast(s,u,x+dx,y-29,42,p*.35)
+  }
+  const airX=t=>132+Math.sin(t*1.85)*59
+  function attack(s,u,foes,p) {
+    const e=s.endless,k=u.type,t=u.tier,time=s.elapsed
+    const first=foes[0]
+    const strongest=foes.reduce((a,b)=>a.hp>b.hp?a:b)
+    const weakest=foes.reduce((a,b)=>a.hp<b.hp?a:b)
+    const dense=foes.map(m=>({m,n:foes.filter(a=>range(a,m.x,m.y)<89).length})).reduce((a,b)=>a.n>=b.n?a:b).m
+    const {x,y}=dense
+    u.fired=time
+    u.timer=types[k][4]
+    u.count=(u.count||0)+1
+    if(k==='tank' || k==='rocket') {
+      const twin=k==='tank' && t>=2
+      const dx=k==='tank'?65:175
+      u.angle=Math.atan2(x-dx,532-y)
+      for(const d of twin?[-1,1]:[0]) {
+        fx(s,'shell',dx+d*10,506,.28+(d===1?.1:0),{x2:x+d*16,y2:Math.min(476,y+17),u,p:twin?p*.73:p,r:58+Math.min(57,t*12)})
+      }
+    } else if(k==='heli') {
+      for(const d of [-1,1]) {
+        const m=d===1 && foes[1]?foes[1]:first
+        fx(s,'line',airX(time)+d*16,147,.128,{x2:m.x,y2:m.y,color:'#5cfaff'})
+        strike(m,u,p*.5)
+      }
+      if(t>=2 && u.count%5===1) fx(s,'missile',airX(time),150,.23,{target:strongest,u,p:p*2})
+    } else if(k==='bomber') {
+      fx(s,'plane',133,540,1.6,{u,p,next:0})
+    } else if(k==='summon') {
+      fx(s,'portal',195,466,.8)
+      const n=Math.min(6,t+1)
+      for(let i=0;i<n;i++) e.pets.push({x:195,y:466,u,p:p/n,life:2.95,timer:i*.11,index:i})
+    } else if(k==='orbit') {
+      fx(s,'lock',x,y,.5,{u,p,target:dense})
+    } else if(k==='storm') chain(s,u,65,465,p)
+    else if(k==='flame') fx(s,'fire',x,y,1.8,{p:p*.22,u,next:0})
+    else if(k==='frost') blast(s,u,x,y,85,p,'#66dcff')
+    else if(k==='blade') {
+      fx(s,'slash',weakest.x,weakest.y,.27)
+      strike(weakest,u,p*(weakest.hp<weakest.max*.4?2:1))
+    } else if(k==='mech') {
+      const y=Math.max(first.y,348)
+      fx(s,'punch',first.x,y,.32)
+      blast(s,u,first.x,y,116,p*1.6)
+    } else if(k==='carrier') {
+      foes.slice(0,3).forEach((m,i)=>fx(s,'missile',85+i*40,495,.41,{target:m,p,u,jet:true}))
+    } else if(k==='sniper') fx(s,'aim',51,488,.45,{target:strongest,u,p})
+    else {
+      const origin={bike:91,jeep:130,gunner:163,turret:210}[k]
+      const n=k==='gunner'?3:1
+      for(let i=0;i<n;i++) fx(s,'bullet',origin,480,.19+.065*i,{target:first,p:p/n,u})
+    }
+  }
+  function animate(s,f,dt) {
+    f.life-=dt
+    const {kind,x,y,x2,y2,p,u,target}=f
+    if(target) {
+      f.x2=target.x
+      f.y2=target.y
+    }
+    if(kind==='plane' || kind==='fire') {
+      f.next-=dt
+      if(f.next<=0) {
+        if(kind==='fire') {
+          f.next=.35
+          for(const m of targets(s)) if(range(m,x,y)<96) strike(m,u,p)
+        } else {
+          f.next=.22
+          const y=540-430*(1-f.life/f.total)
+          f.y=y
+          if(y>150 && y<501) fx(s,'bomb',airX(y*.009),y,.19,{u,p})
+        }
+      }
+    }
+    if(f.life>0 || !u) return
+    if(kind==='shell') {
+      blast(s,u,x2,y2,f.r,p)
+      if(u.type==='tank') {
+        if(u.tier>=3) blast(s,u,x2,y2-52,59,p*.35)
+        bonus(s,u,x2,y2,p)
+      }
+    } else if(kind==='bomb') {
+      blast(s,u,x,y,88,p*.59)
+      bonus(s,u,x,y,p*.4)
+    } else if(kind==='missile') {
+      blast(s,u,f.x2,f.y2,56,p)
+      if(u.type==='heli') bonus(s,u,f.x2,f.y2,p)
+    } else if(kind==='lock') {
+      fx(s,'beam',f.x2,f.y2,.32)
+      blast(s,u,f.x2,f.y2,99,p,'#ea72ff')
+    } else if(kind==='aim' || kind==='bullet') {
+      if(kind==='aim') fx(s,'line',x,y,.12,{x2:f.x2,y2:f.y2,color:'#ff5060'})
+      strike(target,u,p)
+    }
+  }
+  function tick(s,dt) {
+    const e=s.endless
+    for(const f of e.effects.slice()) animate(s,f,dt)
+    e.effects=e.effects.filter(f=>f.life>0)
+    for(const u of Object.values(e.force)) {
+      u.timer-=dt
+      if(u.timer>0) continue
+      const foes=targets(s)
+      if(!foes.length || s.victory>0) break
+      if(u.type==='mech' && foes[0].y<230) continue
+      const power=(.36+u.level*.49+Math.max(0,u.level-1)*.6)*(1+s.weapon*.25)*(1+e.growth[8]/100)
+      attack(s,u,foes,power*types[u.type][4])
+    }
+    for(const a of e.pets) {
+      a.timer-=dt
+      a.life-=dt
+      const foes=targets(s)
+      if(!foes.length) continue
+      const m=foes[a.index%foes.length]
+      const d=range(m,a.x,a.y)
+      const ratio=Math.min(1,dt*360/(d||1))
+      a.x+=(m.x+(a.index%2?24:-24)-a.x)*ratio
+      a.y+=(m.y+26-a.y)*ratio
+      if(d<59 && a.timer<=0) {
+        a.timer=.54
+        fx(s,'slash',m.x,m.y,.21)
+        strike(m,a.u,a.p*.26)
+        bonus(s,a.u,m.x,m.y,a.p*.2)
+      }
+    }
+    e.pets=e.pets.filter(a=>a.life>0)
+  }
+  return {types,action,enlist,tick,fx,airX}
+})()
+</script>
+  <script>
+// A cast records its aim points once so damage, animation and the preview share geometry.
+const Aspects=(()=>{
+  const routes={
+    ember:['火焰',.4,'#ff6d30','火球弹 双重火球 爆裂火球 火焰喷射 炎浪焚烧 熔岩洪流 太阳风暴 恒星爆发','溅射 灼烧 连爆'],
+    spark:['雷电',.8,'#ffe452','电击弹 双生电弧 连锁闪电 脉冲雷网 雷暴领域 天罚雷霆 九霄雷阵 万雷降世','连锁 分叉 雷击'],
+    ray:['激光',1.5,'#36dfff','光束弹 聚焦光线 双重激光 矩阵射线 持续激光 折射激光 浮游光炮 歼星光束','贯穿 折射 蓄能'],
+    rift:['虚空',4,'#b482ff','暗物质弹 暗星漩涡 引力球 双星吸积 黑洞吞噬 空间撕裂 深渊星环 虚空坍缩','牵引 双核 坍缩'],
+    frostshard:['寒冰',1.1,'#91faff','冰锥 冰晶箭 冰晶散射 千棱冰刃 冰枪贯穿 冰川爆裂 寒霜领域 极寒风暴','碎裂 寒袭 穿刺'],
+    wind:['旋风',1.7,'#48ffc5','旋转飞刃 弧光刃 双重飞轮 回旋风暴 龙卷弹幕 飓风领域 风暴之眼 超级风暴','席卷 双旋 撕裂'],
+    comet:['星辰',3,'#ffad62','星光弹 坠星 流星雨 灼热彗尾 彗星冲击 陨石轰炸 天体冲撞 群星坠落','坠击 散落 余烬'],
+    atom:['核能',6,'#bbff48','爆破弹 冲击手雷 高爆榴弹 榴弹齐发 集束炸弹 核弹轰炸 裂变脉冲 核裂变连锁','冲击 集束 裂变'],
+    sword:['飞剑',.6,'#79ffec','飞剑 双剑 三剑齐发 追魂剑 万剑穿心 剑阵领域 天罡剑雨 万剑归宗','追击 回旋 破甲'],
+    prism:['光能',1.3,'#ff96ec','光子弹 色散光弹 棱镜散射 幻彩折光 彩虹光束 光之审判 星芒爆发 超新星','折光 散射 聚焦'],
+    wyrm:['龙魂',2.5,'#ffbd39','龙息弹 焰鳞 火龙冲击 赤龙腾空 双龙出海 群龙乱舞 九龙焚天 神龙降世','龙息 双龙 爆炎'],
+    bloom:['弹幕',.5,'#ff65bd','扇形射击 扩散弹幕 螺旋弹幕 双螺旋 环形弹幕 花瓣弹幕 星轨炮阵 银河弹幕','交叉 螺旋 绽放']
+  }
+  const pairs=[
+    ['wind','ember','火焰龙卷'],['ray','spark','电磁轨道炮'],['rift','atom','奇点爆炸'],
+    ['frostshard','ember','冰火裂变'],['sword','spark','御雷剑阵'],['comet','ember','末日陨石'],
+    ['wyrm','spark','雷霆神龙'],['bloom','prism','彩虹星河'],['ray','rift','虚空射线']
+  ]
+  const keys=Object.keys(routes)
+  const isCard=c=>Object.hasOwn(routes,c.type)
+  const title=c=>routes[c.type][0]+'系'
+  const name=c=>routes[c.type][3].split(' ')[Math.min(7,c.tier)]
+  const trait=c=>routes[c.type][4].split(' ')[c.variant]
+  const stat=()=>Math.floor(Math.random()*6)
+  function deal(roll) {
+    if(roll<.3) return [0,1,2,8][Math.floor(Math.random()*4)]
+    if(roll<.5) return [3,4,5,6,7,9][stat()]
+    if(roll<.8) return keys[Math.floor(Math.random()*keys.length)]
+    const pool=Object.keys(Legion.types)
+    return pool[Math.floor(Math.random()*pool.length)]
+  }
+  function evolution(card,prior) {
+    const level=(prior?.level||0)+Endless.gain(card)
+    let tier=prior?.tier||0
+    while(level>=Endless.amount(card.type,tier+1)) tier++
+    const variant=prior && prior.tier===tier?prior.variant:card.variant
+    return {type:card.type,level,tier,variant}
+  }
+  function acquire(s,card) {
+    const e=s.endless,k=card.type
+    const prior=e.aspects[k]
+    const a=e.aspects[k]={...evolution(card,prior),source:title(card),timer:prior?.timer||0}
+    e.totals[a.source]??=0
+    for(const [first,second,source] of pairs) {
+      const left=e.aspects[first],right=e.aspects[second]
+      const unlocked=left?.tier>=2 && right?.tier>=2 && !e.fusions[source]
+      if(!unlocked) continue
+      e.fusions[source]={type:first,extra:second,source,timer:0,variant:1}
+      e.totals[source]=0
+      e.awaken.push(source)
+    }
+    return Endless.grade(a.tier)+' · '+name(a)+' Lv.'+a.level
+  }
+  function interval(a,stats) {
+    const frequency=Math.sqrt(stats.rate*.132)
+    return (a.extra?4.6:routes[a.type][1])/frequency
+  }
+  const period={rift:1.52,wind:1.24,ray:.52,spark:.36,comet:.87,atom:1.08,wyrm:.96,sword:.59,bloom:.54,prism:.55,ember:.46,frostshard:.55}
+  const field=k=>k==='rift'||k==='wind'
+  function cast(a,targets,stats,t,power=1) {
+    const k=a.type,b=a.extra,v=a.variant,r=a.tier
+    const high=r>=4
+    const focus=targets[0]
+    const volume=Math.floor(Math.log2(stats.count))
+    const repeated=v===1 && r>0
+    const multi=1+volume+Number(repeated)+Math.floor(r/2)
+    const size=Math.min(2.45,.84+Math.log2(1+stats.size/6)*.23+.1*r)
+    const fork=stats.pierce+(k==='ray'||k==='sword'?stats.bounce:0)
+    const wide=v===0
+    const n=Math.min(targets.length,1+fork+Math.floor(r/2)+Number(repeated)+volume)
+    const area=['comet','atom','ember','frostshard','wyrm'].includes(k)
+    const radius=(field(k)?62:k==='atom'?84:37)*size*(wide?1.24:1)+Math.min(120,stats.splash*.47)
+    const piercing=k==='ray'||k==='sword'||k==='spark'||k==='prism'||k==='bloom'
+    const count={comet:Math.min(8,multi),sword:Math.min(13,multi+Math.floor(r/2)),ray:Math.min(6,multi),wyrm:Math.min(3,1+Math.floor(r/4)+Number(repeated)),ember:Math.min(6,multi),bloom:Math.min(26,3+multi*2)}
+    const shots=count[k]||Math.min(9,multi)
+    const points=targets.slice(0,piercing?n:shots).map(m=>({x:m.x,y:m.y,m}))
+    if(k==='sword' && (stats.bounce || repeated)) points.push({...points[0],returning:true})
+    const duration=period[k]+(high?.13:0)+(b?.15:0)
+    const f={type:k,extra:b,source:a.source,variant:v,tier:r,x:focus.x,y:focus.y,shots,size,
+      radius,area,points,phase:t*4,age:0,duration,power,step:0,pierce:stats.pierce>0||k==='ray'||(k==='sword'&&v===2)}
+    if(k==='ray' && (stats.bounce || r>=5)) f.reflect=Math.min(7,stats.bounce+Math.floor(r/3))
+    if(stats.split && (k==='ember'||k==='comet'||k==='rift')) f.children=Math.min(6,stats.split)
+    return f
+  }
+  function impact(s,f,scale,reach=f.radius) {
+    const strike=(m,mult=1)=>{
+      if(!Arsenal.visible(m) || s.victory>0) return
+      damageMonster(m,f.power*scale*mult,f)
+    }
+    if(f.area || field(f.type)) {
+      for(const m of s.enemies.slice()) {
+        const d=Math.hypot(m.x-f.x,m.y-f.y)
+        const aimed=f.points.some(p=>p.m===m)
+        if(!aimed && d>reach+m.size*.33) continue
+        if(f.type==='frostshard') m.frost=m.kind===3?.12:.26
+        if(field(f.type) && d<=reach) {
+          m.x+=(f.x-m.x)*(f.type==='rift'?.24:.08)
+          if(f.type==='rift') m.drag=.28
+        }
+        strike(m,aimed?1:.68)
+      }
+    } else for(const p of f.points) strike(p.m,p.returning?.48:1)
+    if(f.type==='ray' && f.reflect) {
+      for(let i=0;i<f.reflect;i++) strike(f.points[i%f.points.length].m,.12)
+    }
+    if(f.extra==='spark' || f.extra==='prism') {
+      for(const m of s.enemies.slice()) if(!f.points.some(p=>p.m===m)) strike(m,.48)
+    }
+  }
+  function advance(s,f,dt) {
+    f.age+=dt
+    const q=f.age/f.duration,k=f.type
+    const sustained=field(k) || (k==='ray' && f.tier>=4) || (k==='ember' && f.variant===1)
+    if(sustained) {
+      if(q>=.14+f.step*.15 && f.step<6) {
+        impact(s,f,.17)
+        f.step++
+      }
+      if(f.step===6 && q>=.9 && k==='rift') {
+        impact(s,f,f.extra==='atom'?1.6:.64,f.radius*1.48)
+        f.step++
+      }
+    } else {
+      const contact=k==='spark'?.08:k==='atom'||k==='comet'?.58:k==='wyrm'?.46:.39
+      if(!f.step && q>=contact) {
+        impact(s,f,1)
+        f.step++
+      }
+      const follow=f.variant===2 || (k==='atom' && f.tier>=4) || f.extra==='ember' || f.children || f.reflect
+      if(follow && f.step===1 && q>=.76) {
+        impact(s,f,.38,f.radius*1.45)
+        f.step++
+      }
+    }
+  }
+  function tick(s,dt) {
+    const e=s.endless
+    if(e.awaken.length && !e.banner) e.banner={title:e.awaken.shift(),life:1.55}
+    if(e.banner && (e.banner.life-=dt)<=0) e.banner=null
+    for(const f of e.casts) advance(s,f,dt)
+    if(e.casts.length) e.casts=e.casts.filter(f=>f.age<f.duration)
+    if(s.victory>0) return
+    const stats=e.active
+    let enemies
+    for(const a of [...Object.values(e.fusions),...Object.values(e.aspects)]) {
+      a.timer=Math.max(0,a.timer-dt)
+      if(a.timer || s.lane || s.x!==lanes[0]) continue
+      enemies??=s.enemies.filter(Arsenal.visible).sort((m,n)=>n.y-m.y)
+      if(!enemies.length) break
+      if(a.extra) {
+        const l=e.aspects[a.type],r=e.aspects[a.extra]
+        a.level=l.level+r.level
+        a.tier=Math.max(4,Math.min(l.tier,r.tier)+2)
+      }
+      const delay=interval(a,stats)
+      // Bundle simultaneous high-speed casts without losing their damage.
+      const cycle=Math.max(delay,period[a.type]*.58)
+      a.timer=cycle
+      const crit=e.growth[9]
+      const critical=crit>0 && Math.random()<crit/(100+crit)
+      const base=(a.extra?4.6:routes[a.type][1])*(1.04+.59*a.level)*e.stats.damage
+      const volume=(1+.16*(stats.count-1))*(1+.055*e.growth[7])
+      const power=base*volume*cycle/delay*(critical?2+crit/100:1)
+      const f=cast(a,enemies,{...stats,splash:e.growth[5],split:e.growth[7]},s.elapsed,power)
+      f.crit=critical
+      e.casts.push(f)
+    }
+  }
+  return {routes,pairs,keys,isCard,title,name,trait,deal,evolution,acquire,interval,cast,tick}
+})()
+</script>
+  <script>
+// Effects stay inside the monster lane. All decorative motion is independent of gameplay RNG.
+const AspectArt=(()=>{
+  const {cos,sin,PI,min,max,atan2}=Math,tau=PI*2
+  const rainbow=['#ff4777','#ff9c3a','#ffee64','#53ffd1','#47ccff','#836bff','#ff83fa']
+  const white='#fffde8'
+  const mix=(a,b,q)=>a+(b-a)*q
+  const clamp=q=>min(1,max(0,q))
+  const glows=new Map()
+  function brush(c) {
+    function glow(x,y,r,col) {
+      if(!glows.has(col)) {
+        const tile=document.createElement('canvas')
+        tile.width=tile.height=96
+        const pen=tile.getContext('2d'),g=pen.createRadialGradient(48,48,0,48,48,48)
+        g.addColorStop(0,col+'dd')
+        g.addColorStop(.36,col+'64')
+        g.addColorStop(1,col+'00')
+        pen.fillStyle=g
+        pen.fillRect(0,0,96,96)
+        glows.set(col,tile)
+      }
+      c.drawImage(glows.get(col),x-r,y-r,2*r,2*r)
+    }
+    function disc(x,y,r,col) {
+      c.beginPath()
+      c.arc(x,y,r,0,tau)
+      c.fillStyle=col
+      c.fill()
+    }
+    function ring(x,y,w,h,col,d=2,a=0,start=0,len=tau) {
+      c.beginPath()
+      c.ellipse(x,y,w,h,a,start,start+len)
+      c.lineWidth=d
+      c.strokeStyle=col
+      c.stroke()
+    }
+    function path(points,col,d=0) {
+      c.beginPath()
+      c.moveTo(points[0],points[1])
+      for(let i=2;i<points.length;i+=2) c.lineTo(points[i],points[i+1])
+      if(d) {
+        c.lineWidth=d
+        c.strokeStyle=col
+        c.stroke()
+      } else {
+        c.fillStyle=col
+        c.fill()
+      }
+    }
+    function beam(x,y,X,Y,col,d=3) {
+      const pts=[x,y,X,Y]
+      path(pts,col+'42',d*2.6)
+      path(pts,col,d)
+      path(pts,white,max(1,d*.36))
+    }
+    function star(x,y,r,col) {
+      path([x-r,y,x-2,y-2,x,y-r*1.45,x+2,y-2,x+r,y,x+2,y+2,x,y+r*1.45,x-2,y+2],col)
+      disc(x,y,1.65,white)
+    }
+    function bolt(x,y,X,Y,t,col,d) {
+      const pts=[x,y],n=max(5,Math.ceil(Math.hypot(X-x,Y-y)/16))
+      for(let j=1;j<n;j++) {
+        const a=j*131+Math.floor(t*26)*41
+        const u=mix(x,X,j/n)+sin(a)*11,v=mix(y,Y,j/n)+cos(a*3)*7
+        pts.push(u,v)
+        if(j%3===0) path([u,v,u+16*sin(a),v-19,u+14*sin(a),v-24,u+30*sin(a),v-39],col,1.6)
+      }
+      pts.push(X,Y)
+      path(pts,col+'44',d*3.3)
+      path(pts,col,d*1.6)
+      path(pts,white,d*.67)
+    }
+    function blade(x,y,r,a,col,ice=false) {
+      c.save()
+      c.translate(x,y)
+      c.rotate(a)
+      c.scale(r/24,r/24)
+      path([0,-30,6,-15,4,9,0,16,-4,9,-6,-15],col)
+      path([0,-27,0,10,-4,5,-4,-13],white)
+      path([0,-21,4,4,1,9],'#296db5')
+      if(!ice) {
+        path([-11,3,-4,7,4,7,11,3,8,10,2,12,2,21,-2,21,-2,12,-8,10],'#ffab29')
+        disc(0,9,3,white)
+        disc(0,22,3,col)
+      }
+      c.restore()
+    }
+    function hole(x,y,r,t,col) {
+      glow(x,y,r*2.3,col)
+      ring(x,y,r*1.55,r*1.55,col+'77',1.2)
+      for(let i=0;i<4;i++) ring(x,y,r*(1.2+i*.16),r*(.43+i*.065),i%2?white:col,2.4,-.35,t*4+i*1.6,1.9)
+      disc(x,y,r,'#0b0421')
+      ring(x,y,r,r,'#fff4ff',1.8)
+      ring(x,y,r*1.7,r*.42,col,5,-.35,0,PI)
+      ring(x,y,r*1.7,r*.42,white,1.3,-.35,0,PI)
+      for(let i=0;i<17;i++) {
+        const a=i*2.4+4*t,z=r*(1+(1-(i*.17+t)%1)*1.45)
+        disc(x+cos(a)*z,y+sin(a)*z*.89,i%3?1.5:2.4,i%2?col:white)
+      }
+    }
+    function flare(x,y,r,col,q,n) {
+      glow(x,y,r*.81,col)
+      ring(x,y,r*q,r*q*.84,col,1+(1-q)*4)
+      for(let j=0;j<n;j++) {
+        const a=j*2.4,d=r*q*(.5+.55*sin(j*43)**2)
+        const u=x+cos(a)*d,v=y+sin(a)*d
+        path([u,v,u+cos(a)*10,v+sin(a)*10],j%3?col:white,2.3)
+        if(j%4===0) star(u,v,5,white)
+      }
+    }
+    function fireball(x,y,r,dx,dy,col,t) {
+      for(let i=6;i>=1;i--) {
+        const d=r*i*.57
+        disc(x+dx*d+sin(i*27+t*31)*r*.23,y+dy*d,r*(1-i*.116),i%2?'#ff3528ac':col+'ad')
+      }
+      glow(x,y,r*2.3,col)
+      disc(x,y,r,col)
+      disc(x,y,r*.7,'#ffdb50')
+      disc(x,y,r*.39,white)
+    }
+    function dragon(x,y,r,a,col) {
+      c.save()
+      c.translate(x,y)
+      c.rotate(a)
+      c.scale(r/22,r/22)
+      for(const d of [-1,1]) {
+        c.save()
+        c.scale(d,1)
+        path([8,-4,23,4,20,18,29,29,12,23,4,15],'#ff5022')
+        path([9,8,26,20,17,19,29,35,8,19],col)
+        path([7,-7,15,-17,14,-7,23,-2,16,0,14,16,8,10],'#ffe7a1')
+        path([0,-23,9,-20,10,-9,19,-10,13,8,0,16],col)
+        path([3,-7,14,-4,11,3,4,-2],'#82132c')
+        path([4,-6,12,-4,8,-2],white)
+        path([6,-18,20,-23,29,-14,34,-17],white,1.5)
+        disc(4,-17,1.8,'#702449')
+        c.restore()
+      }
+      path([0,-7,5,3,0,13,-5,3],white)
+      c.restore()
+    }
+    return {glow,disc,ring,path,beam,star,bolt,blade,hole,flare,fireball,dragon}
+  }
+  function paint(c,b,f,t) {
+    const {glow,disc,ring,path,beam,star,bolt,blade,hole,flare,fireball,dragon}=b
+    const {type:k,extra,x,y,points,tier,variant:v,shots}=f
+    const q=clamp(f.age/f.duration),high=tier>=4,legend=tier>=6
+    const lift=min(tier,9)
+    const col=Aspects.routes[k][2],alt=extra?Aspects.routes[extra][2]:col
+    const r=min(2.85,f.size*(.78+lift*.091))*(f.crit?1.16:1)
+    const width=min(104,f.radius)
+    const origin=133,base=520
+    const hit=clamp((q-.39)/.61)
+    const a=f.phase+q*tau
+    if(high) {
+      const cy=['comet','atom'].includes(k)?y:base-12
+      const cx=cy===y?x:origin
+      const d=23+lift*2
+      ring(cx,cy,d,d*.38,col,2)
+      ring(cx,cy,d+9,d*.38+4,alt,2,0,a*2,3.8)
+      for(let i=0;i<8;i++) {
+        const z=a+i*PI/4
+        star(cx+cos(z)*d,cy+sin(z)*d*.38,3.6,i%2?white:col)
+      }
+    }
+    const basic=tier<2
+    if(basic && ['ember','ray','rift','wind','atom','wyrm','prism','comet','spark'].includes(k)) {
+      const fromTop=k==='comet'||k==='atom'
+      const u=clamp(q/(fromTop?.58:k==='spark'?.085:.39))
+      const X=mix(fromTop?x+25:origin,x,u),Y=mix(fromTop?95:base,y,u)
+      if(u<1) {
+        if(k==='ray') beam(X,Y,X,Y+41,col,6)
+        else if(k==='rift') hole(X,Y,12,t,col)
+        else if(k==='wind') {
+          for(let i=0;i<3;i++) ring(X,Y,20,20,col,4,0,t*17+i*2.1,1.6)
+        } else if(k==='prism') {
+          glow(X,Y,26,col)
+          star(X,Y,13,col)
+        } else if(k==='spark') bolt(origin,base,X,Y,t,col,2)
+        else if(k==='wyrm') dragon(X,Y,11,0,col)
+        else fireball(X,Y,tier===1?13:9,0,fromTop?-1:1,col,t)
+      } else {
+        if(k==='spark') bolt(origin,base,x,y,t,col,1.8)
+        if(k==='rift') hole(x,y,16,t,col)
+        if(k==='wind') ring(x,y,31,24,col,4,0,t*16,4.7)
+        flare(x,y,(k==='atom'?59:33)+tier*10,col,clamp((q-(fromTop?.58:.39))/.42),7)
+      }
+      return
+    }
+    if(k==='spark') {
+      let last={x:origin,y:base}
+      for(const p of points) {
+        bolt(last.x,last.y,p.x,p.y,t,col,2*r)
+        if(high || v===2) bolt(p.x-36,104,p.x,p.y,t+1,'#a587ff',2*r)
+        if(v===1) bolt(p.x+55,p.y-60,p.x,p.y,t+.4,col,1.6)
+        flare(p.x,p.y,21*r,col,q,9)
+        last=p
+      }
+      if(legend) for(let i=0;i<3;i++) bolt(45+i*78,112,64+i*68,y+44*sin(t*9+i),t+i,col,2.5)
+    } else if(k==='ray') {
+      const end=mix(base,high?108:y-34,clamp(q*6))
+      const d=(high?7:3)*r*(.7+.32*sin(q*PI))/Math.sqrt(shots*.65+.35)
+      for(let i=0;i<shots;i++) {
+        const u=i-(shots-1)/2,px=origin+u*24
+        const X=points[i%points.length].x+u*10
+        if(extra==='rift') hole(px,base-51,15,t,col)
+        beam(px,base-(extra==='rift'?51:0),X,end,col,d)
+        if(extra==='spark') bolt(px,base,X,end,t+i,alt,3)
+        if(high) {
+          for(let j=0;j<9;j++) {
+            const z=(q*3+j*.11)%1
+            const bx=mix(px,X,z)+cos(z*22+a)*d
+            path([bx,mix(base,end,z),bx,mix(base,end,z)-11],white,2)
+          }
+        }
+      }
+      let u=x,w=y
+      for(let i=0;i<(f.reflect||0);i++) {
+        const X=i%2?227:39,Y=151+((y+113*i)%292)
+        beam(u,w,X,Y,'#f18bff',3.2)
+        star(X,Y,8,white)
+        u=X
+        w=Y
+      }
+      for(const p of points) star(p.x,p.y,11*r,col)
+    } else if(k==='rift') {
+      const radius=(12+9*r)*min(1,q*6,(1-q)*7)
+      hole(x,y,radius,t,col)
+      if(shots>1) for(let i=0;i<min(4,shots-1);i++) {
+        const z=a+i*tau/min(4,shots-1)
+        hole(x+cos(z)*53,y+sin(z)*56,radius*.35,t+i,col)
+      }
+      if(v===2) ring(x,y,radius*2.1,radius*2.1,col,1.7)
+      if(q>.73) flare(x,y,width*1.25,alt,clamp((q-.73)*4),27)
+      if(extra==='atom') for(let j=0;j<3;j++) ring(x,y,width*(1-q),width*(1-q)*.4,alt,2,j*PI/3+a)
+    } else if(k==='wind') {
+      for(let side=0;side<(v===1||high?2:1);side++) {
+        const dx=side?-41:0
+        for(let j=0;j<15;j++) {
+          const z=(j/15+q*1.4)%1,angle=a*4+j
+          const X=x+dx+15*sin(t*8+z*3),Y=y+69-z*153
+          const R=(12+z*34)*min(1.5,r)
+          ring(X,Y,R,R*.3,j%3?alt:white,2.7,.12*sin(a),angle,3.95)
+          disc(X+R*cos(angle),Y+R*.3*sin(angle),j%3?3:4,col)
+          if(extra) fireball(X+R*cos(angle),Y,6,-sin(angle),1,alt,t)
+        }
+      }
+    } else if(k==='sword') {
+      for(let i=0;i<shots;i++) {
+        const z=i*tau/shots+a*.42
+        const X=origin+cos(z)*79,Y=base-58+sin(z)*37
+        const p=points[i%points.length]
+        const u=clamp((q-.08-i*.012)*3.2)
+        const back=clamp((q-.61)*2.56)
+        const approach=v===0?0:sin(u*PI)*(i%2?44:-44)
+        const px=mix(mix(X,p.x,u)+approach,X,back),py=mix(mix(Y,p.y-25,u),Y,back)
+        beam(px,py,mix(px,X,.45),mix(py,Y,.45),col,2)
+        blade(px,py,16*r,atan2(p.x-X,Y-p.y)+back*tau,col)
+        if(extra) bolt(px,py,p.x,p.y,t+i,alt,1.6)
+      }
+      if(high) ring(x,y,54,54,col,2,0,a,4.8)
+    } else if(k==='comet' || k==='atom') {
+      const nuclear=k==='atom'
+      for(let i=0;i<(nuclear?1:shots);i++) {
+        const p=points[i%points.length]
+        const X=p.x+(i%3-1)*(i?28:0),Y=p.y+(i?sin(i*23)*36:0)
+        const u=clamp((q-.13-i*.026)*2.35)
+        if(u<1) {
+          ring(X,Y,25+q*19,12+q*9,'#ff5959',2)
+          path([X-16,Y,X+16,Y],'#ff655f',2)
+          path([X,Y-17,X,Y+17],'#ff655f',2)
+          const px=mix(X+(nuclear?0:91),X,u),py=mix(79,Y,u)
+          if(nuclear) {
+            glow(px,py,31,col)
+            path([px-9,py-22,px+9,py-22,px+9,py+10,px,py+22,px-9,py+10],col)
+            disc(px,py,6,'#14263e')
+          } else fireball(px,py,8*r,.53,-1,col,t)
+        } else {
+          const g=clamp((q-.54-i*.026)*2.8)
+          flare(X,Y,nuclear?width:32*r,col,g,high?17:9)
+          if(nuclear) {
+            beam(X,Y,X,Y-g*103,col,14*r)
+            for(let j=-3;j<=3;j++) glow(X+j*17*g,Y-g*(89+25*cos(j)),24*r,col)
+            for(let j=0;j<3;j++) ring(X,Y-j*21*g,104*g,36*g,col,3)
+          }
+          if(extra) fireball(X,Y,16,0,-1,alt,t)
+        }
+      }
+    } else if(k==='wyrm') {
+      for(let j=0;j<shots;j++) {
+        const at=u=>{
+          const z=clamp(u*1.36)
+          return [mix(origin,x,z)+sin(z*9+j*PI+f.phase)*min(62,34*r)*sin(PI*z),mix(base,y-46,z)]
+        }
+        for(let i=23;i>=0;i--) {
+          const u=q-i*.019
+          if(u<0) continue
+          const [px,py]=at(u)
+          const size=(1-i/30)*9*r
+          disc(px,py,size+2,'#ce3224')
+          disc(px,py,size,i%3?col:'#fff092')
+          if(i%3===0) star(px-size,py,5,white)
+        }
+        const [px,py]=at(q),[lx,ly]=at(q-.04)
+        dragon(px,py,13*r,atan2(px-lx,ly-py),col)
+        if(extra) bolt(px,py,x,y-84,t,alt,3)
+      }
+      if(hit) flare(x,y,43*r,col,hit,13)
+    } else if(k==='bloom') {
+      const layers=high?5:3
+      for(let j=0;j<layers;j++) for(let i=0;i<shots;i++) {
+        const u=i/max(1,shots-1)-.5,z=clamp(q*1.55-j*.11)
+        const angle=tau*i/shots+a*(v===1?2:1)+j*.23
+        const petal=high?(.7+.3*cos(angle*5+a)):1
+        const dx=tier>=2?cos(angle)*82*petal:u*164
+        const px=mix(origin,x,z*.52)+dx*min(1,z*4)
+        const py=mix(base,y-56,z)+(tier>=2?sin(angle)*52*petal:22*Math.abs(u))
+        const color=extra?rainbow[i%7]:j%2?'#a978ff':col
+        disc(px,py,3.5*r,color)
+        disc(px,py,1.65*r,white)
+      }
+    } else if(k==='prism') {
+      const h=389+sin(a)*9
+      beam(origin,base,origin,h,white,7*r)
+      for(let i=0;i<7;i++) {
+        const X=x+(i-3)*(19+4*sin(a))
+        beam(origin,h,X,high?110:y-33,rainbow[i],2.6*r)
+        star(X,y,8,rainbow[i])
+      }
+      path([133,h-30,163,h+16,103,h+16,133,h-30],white,3)
+      glow(133,h,32,'#eeceff')
+    } else if(k==='frostshard') {
+      const n=3+lift
+      for(let i=0;i<n;i++) {
+        const z=(i-(n-1)/2)*.19
+        const u=clamp(q*2.5)
+        const px=mix(origin,x+76*sin(z),u),py=mix(base,y+24*(1-cos(z)),u)
+        blade(px,py,21*r,z,col,true)
+        if(hit) blade(x+cos(i*tau/n)*hit*width,y+sin(i*tau/n)*hit*width,17*r,i*tau/n+PI/2,col,true)
+      }
+      if(hit) flare(x,y,width,alt,hit,12)
+    } else {
+      for(let j=0;j<shots;j++) {
+        const z=clamp((q-j*.028)*2.56)
+        const p=points[j%points.length]
+        const dx=(j-(shots-1)/2)*19
+        const X=mix(origin,p.x,z)+dx*sin(z*PI),Y=mix(base,p.y,z)
+        if(v===1 || high) beam(origin,base,X,Y,'#ff512c',6*r)
+        fireball(X,Y,10*r,-dx/120,1,col,t+j)
+      }
+      if(hit) flare(x,y,width,col,hit,13+lift)
+    }
+    if(v===2 && q>.65) {
+      const wave=clamp((q-.65)/.35)
+      flare(x,y,width*.85,alt,wave,8)
+    }
+    if(f.children && q>.57) for(let i=0;i<f.children;i++) {
+      const angle=i*tau/f.children+a*.22,d=(q-.57)*152
+      const px=x+cos(angle)*d,py=y+sin(angle)*d
+      if(k==='rift') hole(px,py,9,t,col)
+      else fireball(px,py,6,-cos(angle),-sin(angle),col,t)
+    }
+    if(legend) for(let j=0;j<14;j++) {
+      const z=j*2.4+a*.43,d=36+22*sin(j+t*5)
+      star(x+cos(z)*d,y+sin(z)*d,3+sin(z*3)*2,j%2?white:alt)
+    }
+  }
+  function draw(c,casts,sy,t) {
+    if(!casts.length) return
+    c.save()
+    c.scale(1,sy)
+    c.beginPath()
+    c.rect(28,112,209,403)
+    c.clip()
+    const b=brush(c)
+    const crowded=casts.length>3
+    for(const f of casts) {
+      const q=f.age/f.duration
+      c.globalAlpha=clamp((1-q)*4)*(f.extra?.92:crowded?.53:.84)
+      paint(c,b,f,t)
+    }
+    c.restore()
+  }
+  function icon(c,card,x,y,w,t) {
+    const k=card.type,col=Aspects.routes[k][2]
+    const {glow,disc,ring,path,beam,star,bolt,blade,hole,fireball,dragon}=brush(c)
+    c.save()
+    c.translate(x,y)
+    c.scale(w/61,w/61)
+    const a=t*3
+    glow(0,0,31,col)
+    if(k==='rift') hole(0,0,14,t,col)
+    else if(k==='wyrm') dragon(0,0,17,sin(a)*.3,col)
+    else if(k==='sword'||k==='frostshard') {
+      for(const d of [-1,1,0]) blade(13*d,3+sin(a+d)*3,d?16:22,d*.45,col,k!=='sword')
+    } else if(k==='ray') {
+      for(const i of [-1,0,1]) beam(-13+i*8,21,13+i*8,-21,col,i===0?7:3)
+    } else if(k==='spark') {
+      bolt(-4,-24,1,26,t,col,3)
+      path([0,-25,16,-25,3,-4,13,-4,-11,27,-4,5,-16,5],col)
+    } else if(k==='comet') fireball(-7,9,12,.8,-.85,col,t)
+    else if(k==='ember') fireball(0,7,14,0,-1,col,t)
+    else if(k==='atom') {
+      for(let j=0;j<3;j++) ring(0,0,27,8,col,2,j*PI/3+t)
+      disc(0,0,6,white)
+    } else if(k==='prism') {
+      for(let j=0;j<7;j++) beam(0,0,24,5*(j-3),rainbow[j],2)
+      beam(-27,0,0,0,white,3)
+      path([-1,-18,14,12,-16,12,-1,-18],white,2)
+    } else if(k==='wind') {
+      for(let j=0;j<7;j++) ring(sin(j+t*6)*4,20-j*6,6+j*3,5,col,3,0,a+j,4.8)
+    } else {
+      for(let j=0;j<24;j++) {
+        const r=17+8*cos(5*j*PI/12)
+        disc(r*cos(a+j*PI/12),r*sin(a+j*PI/12),3,j%2?col:white)
+      }
+      star(0,0,8,col)
+    }
+    c.restore()
+  }
+  return {draw,icon}
+})()
+</script>
+  <script>
 // Progress belongs to this run. A moving reward only commits its new points on the blue line.
 const Endless=(()=>{
   const models={
     weapon:{gatling:['转轮枪','高速扫射'],cannon:['重炮','范围爆破'],laser:['光束炮','穿甲光束'],satellite:['天基炮','空袭打击'],drone:['浮游炮','双翼夹击'],launcher:['导弹','追踪爆破'],saw:['飞锯','回旋弹射'],orb:['法球','螺旋扩散']},
-    team:{infantry:['突击兵','密集连射'],sniper:['狙击手','蓄力穿甲'],rocket:['火箭兵','范围爆破'],mech:['机甲军团','双炮齐发'],summon:['召唤师','召唤追踪弹']},
-    ammo:{spiral:['螺旋弹幕','旋转推进'],fan:['扇形弹幕','扇面扩散'],seek:['追踪弹群','分头追敌'],cross:['交叉光束','交叉穿透'],burst:['分裂弹','命中分裂'],ring:['星环弹幕','环形齐射']},
-    vehicle:{tank:['重型坦克','重炮爆破'],heli:['武装直升机','双翼扫射'],walker:['战斗机甲','双管穿甲'],carrier:['航空母舰','舰载机群']},
-    partner:{wolf:['机械犬','咬穿护甲'],wyvern:['喷火幼龙','持续灼烧'],sprite:['雷电精灵','闪电连锁'],swarm:['无人机群','多弹追踪']},
-    defense:{mirror:['反伤屏障','格挡反击'],glacier:['冰冻护盾','格挡冻结'],absorb:['能量吸收','格挡回血'],time:['时间护盾','格挡减速']}
   }
   const elements={
     fire:['熔岩','灼烧','#ff9050','meteor'],ice:['霜冻','冻结','#71eaff','frost'],
     volt:['雷霆','连锁','#ffe047','storm'],void:['虚空','聚怪','#c597ff','vortex'],
     light:['圣光','贯穿','#fff1a6','beam'],toxin:['剧毒','毒爆','#8bff77','blade']
   }
-  const attributes=['射速','弹量','弹径','穿透','反弹']
   function pick(table,previous) {
     const pool=Object.keys(table).filter(key=>key!==previous)
     return pool[Math.floor(Math.random()*pool.length)]
   }
-  // Percentage points of base rate / diameter, extra rounds, penetrations and rebounds.
-  function improve(gains) {
-    const stat=Math.floor(Math.random()*attributes.length)
-    const rare=Math.random()<.09
-    const roll=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1))
-    let amount
-    if(stat===0) amount=roll(10,25)
-    else if(stat===1) amount=roll(1,5)+Math.floor((state.endless.growth[1]+gains[1])*.018)
-    else if(stat===2) amount=roll(15,35)
-    else amount=roll(1,4)
-    if(rare) amount*=3
-    gains[stat]+=amount
-    const unit=stat===0 || stat===2?'%':stat===1?'发':'次'
-    return {rare,text:attributes[stat]+' +'+amount+unit}
+  const attributes=['射击速度','弹道数量','子弹直径','穿透次数','反弹次数','炮弹爆破','追踪导弹','命中分裂','基础伤害','暴击强化']
+  const units=['%','发','%','次','次','%','枚','片','%','%']
+  const tiers=['普通','优秀','稀有','史诗','传说','神话','超越','永恒']
+  const colors=['#c4ccda','#6bec86','#52bbff','#c88aff','#ffba3c','#ff516c','#71fff0','#ffe4a1']
+  const specials={gold:'黄金 ×2 积分',rainbow:'彩虹 · 额外强化',twin:'双生',miracle:'奇迹 · 奖励翻倍'}
+  const costs=[0,20,60,150,350,800,2000,5000,12000,30000]
+  const amounts=[1,2,3,5,8,13,21,34,55,89]
+  const rate=[5,10,18,30,50,80,130,210]
+  const size=[8,15,25,40,65,100,160,250]
+  const grade=i=>tiers[Math.min(7,i)]+(i>7?' '+(i-7):'')
+  function cost(i) {
+    // Space out late tiers as volley count, damage and rate compound.
+    while(i>=costs.length) costs.push(Math.round(costs.at(-1)*8))
+    return costs[i]
   }
-  function mutate(item) {
-    const prior=item.form
-    const type=item.type
-    const model=pick(models[type],prior?.model)
-    const element=type==='weapon'?pick(elements,prior?.element):null
-    item.form={type,model,element}
-    const upgrade=improve(item.gains)
-    item.latest=upgrade.text
-    if(upgrade.rare) item.super=true
+  function amount(type,i) {
+    while(i>=amounts.length) amounts.push(amounts.at(-1)+amounts.at(-2))
+    const n=amounts[i]
+    if(type===0) return rate[i]||Math.round(n*6.2)
+    if(type===2) return size[i]||Math.round(n*7.4)
+    if(type===8 || type===5) return n*20
+    if(type===9) return n*5
+    return n
   }
-  const recruits=[1,2,4,8,16,32,50,75,100,150,200]
-  const costs=[...thresholds]
-  const mutations=['火力','射速','聚能']
-  const percentages=[8,8,12]
-  const specials={gold:'黄金',twin:'双生',rainbow:'彩虹'}
-  const palette=['#70fff5','#96beff','#ff8cce','#c5a1ff','#ffcb78','#ff8571','#7bf7ff','#fff6a7']
-  function cost(tier) {
-    while(costs.length<=tier) {
-      // Beyond the early milestones, continue increasing the cost of each new shape.
-      const step=costs.length-thresholds.length
-      const next=Math.round(250*1.75**Math.min(step,7)*1.25**Math.max(0,step-7))
-      costs.push(costs[costs.length-1]+next)
-    }
-    return costs[tier]
+  function name() {
+    const gun=state.endless?.forms.weapon
+    return gun?elements[gun.element][0]+models.weapon[gun.model][0]:'手枪'
   }
-  function rank(points) {
-    let tier=0
-    while(points>=cost(tier+1)) tier++
-    return tier
+  function upgradeGun(s) {
+    const gun=s.endless.forms.weapon
+    const model=pick(models.weapon,gun?.model)
+    const element=pick(elements,gun?.element)
+    s.weapon++
+    s.endless.forms.weapon={type:'weapon',model,element}
+    Arsenal.refresh(s)
+    caption(name()+' · '+models.weapon[model][1],240,366,'#ffe28e',22,1.9)
   }
-  function name(type,tier,form=state.endless?.forms[type]) {
-    if(tier<0) return '暂无'
-    if(!form) return forms[type][Math.min(tier,forms[type].length-1)]
-    const prefix=form.element?elements[form.element][0]:''
-    return prefix+models[type][form.model][0]
-  }
-  function trait(item) {
-    const {type,form,tier}=item
-    if(!form) return '跨阶自动变形'
-    const action=models[type][form.model][1]
-    if(type==='weapon') return action+' · '+elements[form.element][1]
-    if(type==='team') return action+' · +'+reinforce(tier)+'人'
-    return action
-  }
-  function reinforce(tier) {
-    return recruits[tier]??(200+20*(tier-10))
-  }
-  function info(item) {
-    const {tier,points,type,form}=item
-    const base=cost(tier)
-    const target=cost(tier+1)
-    return {
-      name:name(type,tier,form),next:'随机进化',left:target-points,
-      fraction:(points-base)/(target-base),
-      color:form?.element?elements[form.element][2]:quality[tier]||palette[(tier-7)%palette.length]
-    }
-  }
-  // Independent draws. Overlooked families gain weight rather than being dealt on a schedule.
-  function drawType(exclude) {
-    const s=state
-    const e=s.endless
-    const types=rewardOrder.filter(type=>type!==exclude)
-    const weights=types.map(type=>{
-      const needsHealth=type==='defense' && s.lives<s.maxLives
-      const beforeBoss=type==='weapon' && s.wave%5===4
-      const missing=s[type]===-1 || (type==='team' && !s.allies)
-      return 1+.14*e.absent[type]**1.5+(missing?.7:0)+(needsHealth?1.6:0)+(beforeBoss?1:0)
-    })
-    let roll=Math.random()*weights.reduce((a,b)=>a+b,0)
-    for(let i=0;i<types.length;i++) {
-      roll-=weights[i]
-      if(roll<0) return types[i]
-    }
-    return types[types.length-1]
-  }
-  function drawSpecial() {
-    const roll=Math.random()
-    if(roll<.25) return 'gold'
-    if(roll<.50) return 'twin'
-    if(roll<.75) return 'rainbow'
-    return ''
-  }
-  function seed(type,y,points) {
-    return {...reward(type,y),points,tier:rank(points),base:points,
-      form:state.endless.forms[type]||null,gains:[0,0,0,0,0]}
-  }
-  function makeCard(type,y,special='',otherType) {
-    const progress=state.endless.progress
-    const item=seed(type,y,progress[type])
-    item.special=special
-    item.fractional=0
-    item.gifts=[0,0,0]
-    if(otherType) item.twin=seed(otherType,y,progress[otherType])
-    return item
+  const randomStat=()=>Math.floor(Math.random()*attributes.length)
+  function makeCard(type,y,special='',second) {
+    const card={type,y,special,points:0,tier:0,flash:0,pulse:0,fractional:0,gifts:[],variant:0}
+    if(special==='twin') card.twin=makeCard(second,y)
+    return card
   }
   function deal(y) {
     const e=state.endless
-    const type=drawType(e.lastType)
-    const special=drawSpecial()
-    const second=special==='twin'?drawType(type):null
-    for(const key of rewardOrder) {
-      e.absent[key]=key===type || key===second?0:e.absent[key]+1
-    }
-    e.lastType=type
+    const index=e.dealt++
+    let type
+    if(index<2) type=e.opening[index]??Aspects.deal(.5+Math.random()*.3)
+    else type=e.opening[index]??Aspects.deal(Math.random())
+    const roll=Math.random()
+    const special=roll<.75?'':roll<.87?'gold':roll<.95?'twin':roll<.99?'rainbow':'miracle'
+    let second=randomStat()
+    if(second===type) second=(second+1)%attributes.length
     return makeCard(type,y,special,second)
-  }
-  // A later card of the same family can already be visible when the front one settles.
-  function sync(queue,type,points) {
-    for(const card of queue) {
-      const target=card.type===type?card:card.twin
-      if(!target || target.type!==type) continue
-      target.base=points
-      target.points=points
-      target.tier=rank(points)
-      target.form=state.endless.forms[type]||null
-    }
-  }
-  function army(s) {
-    const units=[]
-    let count=s.allies
-    let firepower=0
-    for(let r=0;count>0;r++) {
-      const amount=count%10
-      const power=10**r*1.1**r
-      for(let i=0;i<amount;i++) units.push({rank:r,power})
-      firepower+=power*amount
-      count=Math.floor(count/10)
-    }
-    s.endless.units=units.reverse()
-    s.endless.armyPower=firepower
-    s.nextAlly=0
   }
   function begin() {
     const s=state
-    const progress=Object.fromEntries(rewardOrder.map(type=>[type,0]))
+    // Alternate opening slots give every run an early independent attacker.
+    const pool=['tank',Math.random()<.5?'heli':'bomber','summon']
+    const opening=[]
+    for(let i=0;i<3;i++) opening[2*i+Math.floor(Math.random()*2)]=pool.splice(Math.floor(Math.random()*pool.length),1)[0]
     s.endless={
-      progress,absent:Object.fromEntries(rewardOrder.map(type=>[type,0])),lastType:'weapon',
-      forms:{},growth:[0,0,0,0,0],strike:null,elementTimer:0,slow:0,nextTone:0,
-      buffs:[0,0,0],teamTier:rank(progress.team),repair:0,guard:-1,cleared:0,
-      combos:[],traces:[],traceTimes:{},nextSpark:0,nextRain:0,nextRay:0,nextMetal:0,volley:0,nextCore:0,coreIndex:0
+      opening,dealt:0,forms:{},growth:attributes.map(()=>0),strike:null,elementTimer:0,nextTone:0,
+      combos:[],traces:[],traceTimes:{},nextRain:0,nextRay:0,nextMetal:0,volley:0,nextCore:0,coreIndex:0,
+      aspects:{},fusions:{},casts:[],awaken:[],banner:null,
+      force:{},effects:[],pets:[],totals:{主角:0},kills:0,peak:0,combo:0,until:0,shake:0,stop:0
     }
-    army(s)
     Arsenal.refresh(s)
-    s.rewards=[makeCard('weapon',416,'gold'),deal(305),deal(194)]
-    s.enemies=[]
+    s.rewards=[deal(416),deal(305),deal(194)]
     s.endless.round=Invasion.round(s)
     Invasion.open(s)
   }
-  function evolve(item,points) {
-    item.points+=points
+  function hit(item,points,x) {
+    const precise=points+item.fractional
+    const whole=Math.floor(precise+1e-8)
+    item.fractional=precise-whole
+    item.points+=whole*(item.special==='gold'?2:1)
+    item.flash=.095
     const previous=item.tier
     while(item.points>=cost(item.tier+1)) {
       item.tier++
-      mutate(item)
+      if(item.special==='rainbow') item.gifts.push(randomStat())
+      item.variant=Math.floor(Math.random()*3)
     }
-    return item.tier-previous
+    if(item.twin) Object.assign(item.twin,{points:item.points,tier:item.tier,variant:item.variant})
+    if(previous===item.tier) return
+    item.pulse=.27
+    burst(x,item.y-10,colors[Math.min(7,item.tier)],15,125)
+    announce(grade(item.tier)+' '+value(item))
   }
-  function boost(index) {
-    return 1+state.endless.buffs[index]*percentages[index]/100
+  const gain=(card,tier=card.tier)=>amount(card.type,tier)*(card.special==='miracle'?2:1)
+  const isStat=card=>typeof card.type==='number'
+  function title(card) {
+    if(Aspects.isCard(card)) return Aspects.title(card)
+    return isStat(card)?attributes[card.type]:Legion.types[card.type][0]
   }
-  function buffText(index,count) {
-    return mutations[index]+' +'+count*percentages[index]+'%'
-  }
-  function hit(item,points,x) {
-    const precise=points*boost(2)+item.fractional
-    const whole=Math.floor(precise+1e-8)
-    item.fractional=precise-whole
-    const gain=item.special==='gold'?whole*2:whole
-    const stages=evolve(item,gain)
-    const twinStages=item.twin?evolve(item.twin,gain):0
-    item.flash=.095
-    const target=stages?item:item.twin||item
-    const current=info(target)
-    if(!stages && !twinStages) {
-      if(state.elapsed>=state.endless.nextSpark) {
-        burst(x,item.y,current.color,4,81)
-        state.endless.nextSpark=state.elapsed+.025
-      }
-      return
-    }
-    item.pulse=.42
-    item.notice=target.latest
-    if(item.special==='rainbow') {
-      for(let i=0;i<stages;i++) {
-        const gift=Math.floor(Math.random()*mutations.length)
-        item.gifts[gift]++
-        item.giftText=buffText(gift,1)
-      }
-    }
-    burst(lanes[1],item.y-35,current.color,21,205)
-    const pitch=494+Math.min(9,target.tier)*67
-    jingle([pitch,pitch*1.5])
-    announce('进化为'+current.name+' '+item.notice)
-  }
-  function equip(item) {
-    const s=state
-    const e=s.endless
-    const {type,tier,points}=item
-    e.progress[type]=points
-    e.forms[type]=item.form
-    item.gains.forEach((n,i)=>e.growth[i]+=n)
-    sync(s.rewards,type,points)
-    if(type==='team') {
-      e.teamTier=tier
-      const amount=reinforce(tier)
-      const merged=Math.floor((s.allies+amount)/10)>Math.floor(s.allies/10)
-      s.allies+=amount
-      army(s)
-      if(merged) caption('军团合成',133,473,'#fff383',20)
-    } else if(type==='defense') {
-      e.guard=tier
-      if(!item.form) s.lives=Math.min(s.maxLives,s.lives+1)
-      else {
-        const model=item.form.model
-        if(model==='mirror') s.reflect+=2
-        else s.shield+=2
-        if(model==='absorb') s.lives=Math.min(s.maxLives,s.lives+1)
-        if(model==='time') e.slow=3
-        if(model==='glacier') freeze(s)
-        if(tier>=4) s.invincible=3
-        if(tier>=7) s.shield++
-      }
-    } else {
-      s[type]=tier
-    }
-    return name(type,tier)
+  function value(card,tier=card.tier) {
+    return '+'+gain(card,tier)+(isStat(card)?units[card.type]:'级')
   }
   function claim(item) {
-    const s=state
-    const e=s.endless
-    const before=e.active
-    const known=e.combos.length
-    const points=item.points-item.base
-    s.score+=points
-    const title=equip(item)
-    let extra=''
-    if(item.twin) extra=equip(item.twin)
-    if(item.special==='rainbow') {
-      const gains=[]
-      item.gifts.forEach((n,i)=>{
-        if(!n) return
-        s.endless.buffs[i]+=n
-        gains.push(mutations[i]+'+'+n*percentages[i]+'%')
-      })
-      extra=gains.join(' ')
+    const s=state,e=s.endless
+    const parts=item.twin?[item,item.twin]:[item]
+    const messages=[]
+    for(const card of parts) {
+      const n=gain(card)
+      if(isStat(card)) {
+        const k=card.type
+        const before=k===1?e.stats.count:e.growth[k]
+        e.growth[k]+=n
+        messages.push(title(card)+'  '+before+' → '+(before+n)+units[k])
+      } else if(Aspects.isCard(card)) {
+        messages.push(Aspects.acquire(s,card))
+      } else {
+        Legion.enlist(s,card,n)
+        messages.push(title(card)+value(card)+' · '+Legion.action(e.force[card.type]))
+      }
     }
-    const color=info(item).color
-    const evolved=item.tier>rank(item.base) || (item.twin && item.twin.tier>rank(item.twin.base))
+    for(const k of item.gifts) e.growth[k]+=amount(k,0)
+    for(const k of item.gifts.slice(-2)) messages.push('彩虹 · '+attributes[k]+' +'+amount(k,0)+units[k])
+    if(item.gifts.length>2) messages.push('另有 '+(item.gifts.length-2)+' 项强化')
+    s.score+=item.points
     Arsenal.refresh(s)
-    const unlocked=e.combos.slice(known)
-    const rare=item.super || item.twin?.super
-    const life=evolved?2.35:1.45
-    s.receipt={text:title,extra,points,color,type:item.type,tier:item.tier,life,duration:life,
-      evolved,form:item.form,unlocked,rare,before,after:e.active}
-    jingle(unlocked.length?[523,784,1047,1319,1568]:rare?[659,988,1319,1976]:[523,659,784,1047])
-    burst(lanes[1],claimLine,color,28,178)
-    announce('已领取'+title+' '+extra+'，新增'+points+'分'+(unlocked.length?'，觉醒'+unlocked.join('、'):''))
+    const color=colors[Math.min(7,item.tier)]
+    s.receipt={messages,color,life:1.6}
+    burst(347,claimLine,color,24,155)
+    announce(messages.join('，'))
     hud()
   }
-  function freeze(s) {
-    for(const m of s.enemies) {
-      if(Invasion.hittable(m)) m.frost=m.kind===3?.24:.88
-    }
-  }
-  function block(s) {
-    const model=s.endless.forms.defense?.model
-    if(model==='glacier') freeze(s)
-    if(model==='time') s.endless.slow=2
-    if(model==='absorb') {
-      s.lives=Math.min(s.maxLives,s.lives+1)
-      hud()
-    }
-  }
-  function heal(s,dt) {
+  function update(s,dt) {
     const e=s.endless
-    if(e.slow>0) e.slow-=dt
     if(e.elementTimer>0) e.elementTimer-=dt
     if(e.strike) {
       e.strike.life-=dt
       if(e.strike.life<=0) e.strike=null
     }
-    if(e.guard<5) return
-    e.repair+=dt
-    if(e.repair<12) return
-    e.repair-=12
-    if(s.lives<s.maxLives) {
-      s.lives++
-      caption('生命 +1',s.x,498,'#77ffb4')
-      hud()
-    }
   }
   function nextWave() {
     const s=state
+    if(s.wave%5===0) upgradeGun(s)
     s.endless.cleared=s.wave
     s.wave++
     s.next=0
@@ -4738,8 +5343,7 @@ const Endless=(()=>{
       }
     }
   }
-  return {specials,elements,attributes,cost,rank,name,trait,info,makeCard,deal,begin,boost,buffText,
-    hit,claim,heal,block,nextWave,status}
+  return {elements,attributes,units,grade,colors,specials,cost,amount,name,makeCard,deal,begin,hit,claim,update,nextWave,status,gain,value,title,isStat}
 })()
 </script>
   <script>
@@ -5037,95 +5641,317 @@ function makeStage(canvas) {
     ctx.fillStyle=color
     ctx.fillText(text,x,y)
   }
-  const specialColors={gold:'#ffda51',twin:'#72f7ff',rainbow:'#ff9deb'}
-  const rainbow=['#ff6799','#ffa158','#ffe566','#7cffae','#4de1ff','#b594ff']
-  function drawBadge(item,edge,top) {
-    const color=specialColors[item.special]
-    const title=Endless.specials[item.special]+(item.special==='gold'?' ×2':'')
-    const width=item.special==='gold'?68:48
-    rect(edge+6,top-16,width,23,'#090c26')
-    rect(edge+9,top-14,width-6,19,color)
-    rect(edge+12,top-12,width-12,15,'#15132e')
-    label(title,edge+6+width/2,top-4,color,14)
-    if(item.special==='rainbow') {
-      rainbow.forEach((c,i)=>rect(edge+54+i*19,top+2,19,4,c))
-    }
-  }
   function compactPoints(n) {
-    if(n>=1e8) return (n/1e8).toFixed(1)+'亿'
-    if(n>=1e6) return (n/1e4).toFixed(1)+'万'
-    return String(n)
+    return n>=1e8?(n/1e8).toFixed(1)+'亿':n>=1e5?(n/1e4).toFixed(1)+'万':String(n)
   }
-  function drawTwins(item,x,top,clock) {
-    for(const [i,part] of [item,item.twin].entries()) {
-      const y=top+26+i*39
-      const {name,color,fraction}=Endless.info(part)
-      rewardArt(ctx,part.type,part.tier,x-62,y,35,clock,part.form)
-      label(name,x+18,y-10,color,15)
-      const score=compactPoints(part.points)+' / '+compactPoints(Endless.cost(part.tier+1))
-      label(score,x+18,y+5,'#ffffff',score.length>17?11:13)
-      rect(x-41,y+12,118,5,'#090c25')
-      rect(x-41,y+13,Math.round(118*fraction),3,color)
+  function jet(x,y,w) {
+    const pattern=['......x......','.....xox.....','.....xox.....','....xxcxx....','...xocccox...','.xxoobcbooxx.','xoobbbobbboox','xxbxxoboxxbxx','..x.xobox.x..','...xobbboux..','...xxoxoxx...','.....r.r.....']
+    const colors={x:'#100e29',o:'#c3efff',c:'#25faff',b:'#3767ab',r:'#ff893c',u:'#8de8ff'}
+    const d=w/13
+    for(let i=0;i<pattern.length;i++) for(let j=0;j<13;j++) {
+      const c=colors[pattern[i][j]]
+      if(c) rect(x+(j-6.5)*d,y+(i-6)*d,d+.5,d+.5,c)
     }
   }
-  function drawReward(item,clock,active) {
-    const x=lanes[1]
-    const y=Math.round(item.y*sy)
-    const {name,color,next,left,fraction}=rewardInfo(item)
-    const trim=specialColors[item.special]||color
-    const accent=item.pulse>.24?'#ffffff':trim
-    const top=y-90
-    const edge=x-88
-    shadow(x,y-6,164)
-    if(active || item.pulse>0) lamp(x,y-38,110,color+'32')
-    rect(edge-3,top+6,182,78,'#0b0c25')
-    rect(edge+3,top,170,90,'#0b0c25')
-    rect(edge,top+3,176,84,'#101329')
-    rect(edge+3,top+4,170,81,color+'33')
-    rect(edge+4,top+5,168,80,'#0e102b88')
-    rect(edge+5,top+5,166,3,color+'66')
-    if(!item.twin) rect(edge+5,y-25,166,20,'#090e26bd')
-    rect(edge+5,top+2,166,2,accent)
-    for(const side of [-1,1]) {
-      const sx=x+side*86
-      rect(sx-1,top+6,3,77,trim+'a6')
-      rect(sx-1,top+6,3,15,accent)
-      rect(sx-1,y-18,3,11,accent)
-      rect(side===1?sx-12:sx+1,y-7,13,3,accent)
-      if(active) {
-        for(let i=-2;i<=2;i++) rect(sx+side*(6+Math.abs(i)*3)-2,y-47+i*4,5,4,'#fef780')
+  function portrait(k,x,y,w,t,hot=true) {
+    if(k==='bomber') return jet(x,y,w)
+    if(k==='bike' || k==='jeep') return Motors.draw(ctx,'vehicle',k==='bike'?0:1,x,y,w,t,hot)
+    const [,,type,model]=Legion.types[k]
+    const element=({frost:'ice',orbit:'light',blade:'fire',turret:'volt'})[k]||'void'
+    MorphArt.draw(ctx,{type,model,element},x,y,w,t,hot)
+  }
+  function statIcon(k,x,y,c,tier,t) {
+    const n=k===1?Math.min(5,Endless.gain({type:k,tier})):k===7?3:1
+    const d=k===2?13+Math.min(tier,7)*2:n>2?6:10
+    if(k===4) {
+      streak(x-16,y+17,x+17,y,c,4)
+      streak(x+17,y,x-12,y-17,c,4)
+    }
+    if(k===5 || k===9) {
+      for(let i=0;i<8;i++) {
+        const a=i*Math.PI/4+t*.5
+        streak(x,y,x+Math.cos(a)*21,y+Math.sin(a)*21,c,4)
       }
     }
-    if(item.special) drawBadge(item,edge,top)
-    if(item.pulse>0 && item.special!==undefined) {
-      const rare=item.super || item.twin?.super
-      label(item.notice,x+32,top-7,rare?'#fff077':trim,14)
+    for(let i=0;i<n;i++) {
+      const xx=x+(i-(n-1)/2)*(d+3)
+      const yy=y+(i%2?4:0)-Math.sin(t*5)*2
+      rect(xx-d/2,yy-d,d,d*1.7,c)
+      rect(xx-d*.32,yy-d*1.3,d*.64,d*.4,c)
+      rect(xx-d*.28,yy-d,d*.31,d,'#fff')
+      rect(xx-d/2,yy+d*.95,d,3,'#ffb54a')
+      if(k===0 || k===6) rect(xx-2,yy+14,4,6+4*Math.sin(t*21),'#ff8443')
+      if(k===3) for(let i=-1;i<=1;i++) rect(x-19,y+10*i,38,2,'#6ffaff')
     }
-    if(item.twin) return drawTwins(item,x,top,clock)
-    const pulse=Math.sin(item.pulse/.42*Math.PI)
-    const lift=Math.sin(clock*3+item.y*.07)*1.6
-    rewardArt(ctx,item.type,item.tier,x-50,y-59+lift,55+11*pulse,clock,item.form)
-    label(name,x+30,y-72,color,name.length>7?14:name.length>5?16:18)
-    const value=String(item.points)
-    const unit=value.length>4?2:3
-    if(value.length>8 && item.special!==undefined) {
-      label(value,x+30,y-48,'#ffffff',Math.min(16,168/value.length))
+  }
+  function drawReward(card,t,active) {
+    const x=347,y=Math.round(card.y*sy)-45
+    const tier=card.tier
+    const c=Endless.colors[Math.min(7,tier)]
+    const pulse=card.pulse/.27
+    const rich=tier>=4
+    const trim=tier>=6?['#fb76c2','#5beaff','#ffc56a','#b980ff'][Math.floor(t*6)%4]:c
+    const next=Endless.cost(tier+1)
+    const fraction=(card.points-Endless.cost(tier))/(next-Endless.cost(tier))
+    ctx.save()
+    ctx.translate(x,y)
+    ctx.scale(1+pulse*.07,1+pulse*.07)
+    if(tier>0 || active) lamp(0,0,112,c+(rich?'a0':'47'))
+    rect(-92,-44,184,88,'#080b20')
+    rect(-89,-47,178,94,'#080b20')
+    rect(-89,-41,178,82,c+(tier?'33':'13'))
+    rect(-86,-44,172,3,trim)
+    rect(-86,41,172,3,trim)
+    for(const d of [-1,1]) {
+      rect(d*88-1,-40,2,80,tier>1?trim:'#565e74')
+      for(const j of [-1,1]) {
+        rect(d*84-3,j*39-3,6,6,trim)
+        if(tier>=2) rect(d*87-4,j*31-5,8,10,c)
+        if(rich) {
+          for(let i=0;i<3;i++) rect(d*(91+i*3)-2,j*(24+i*3)-8,4,16-i*3,trim)
+          rect(d*87-2,j*34-2,4,4,'#fff7cc')
+        }
+      }
+      if(active) for(let i=-3;i<=3;i++) rect(d*(94+Math.abs(i)*2)-2,i*4,4,4,'#fff7a7')
+    }
+    if(tier>=5) {
+      for(const d of [-1,1]) {
+        for(let j=0;j<4;j++) {
+          const x=d*(90+j*3)
+          const y=-12-j*5+Math.sin(t*7+j)*2
+          rect(x-2,y,4,21-j*2,tier>5?trim:'#ff6541')
+          rect(x-2,y,4,4,'#fff5c9')
+        }
+      }
+    }
+    if(tier>=7) {
+      for(let i=0;i<22;i++) {
+        const a=i*4+t*.66
+        const r=24+(i%7)*5
+        rect(-54+Math.sin(a)*r,Math.cos(a)*r*.66,2,2,'#f5e3ff')
+      }
+      shock(-56,-6,30,trim,2)
+    }
+    if(tier>=3) {
+      for(let i=0;i<Math.min(28,tier*3);i++) {
+        const a=t*1.9+i*2.4
+        const px=Math.cos(a)*92,py=Math.sin(a)*44
+        rect(px,py,3,3,i%2?'#fff':c)
+        if(tier>=5) rect(px-2,py+1,7,1,'white')
+      }
+    }
+    const skill=Aspects.isCard(card)
+    const form=skill?Aspects.evolution(card,state.endless?.aspects[card.type]):null
+    const badge=card.twin?Endless.grade(tier)+' · 双生':Endless.specials[card.special]||(skill?'✦ 攻击形态':'')
+    if(badge) {
+      const w=badge.length*13+14
+      rect(-84,-54,w,18,'#110e2b')
+      label(badge,-84+w/2,-45,card.special==='gold'?'#ffd44a':skill?Aspects.routes[card.type][2]:'#ffaceb',13)
+    }
+    if(card.twin) {
+      for(const [i,part] of [card,card.twin].entries()) {
+        const text=part===card && skill?Aspects.name(form):Endless.title(part)
+        label(text,-33,-22+i*24,c,text.length>5?14:17)
+        label(Endless.value(part),43,-22+i*24,'#fff',19)
+      }
     } else {
-      number(value,x+30,y-48+2,unit,'#080920')
-      number(value,x+30,y-48,unit,item.flash>0?'#ffed85':'#ffffff')
+      const stat=Endless.isStat(card)
+      const w=48+Math.min(7,tier)*2
+      if(skill) AspectArt.icon(ctx,form,-56,-9,w,t)
+      else if(stat) statIcon(card.type,-56,-10,c,tier,t)
+      else {
+        if(tier>=3) {
+          shock(-56,-7,26,trim,2)
+          lamp(-56,-7,35,c+'72')
+        }
+        portrait(card.type,-56,-10,w,t)
+        const cycle=t%1
+        if(card.type==='heli') {
+          for(const dx of [-1,1]) streak(-56+dx*13,0,-56+dx*18,7+cycle*10,'#92fcff',2)
+        } else if(card.type==='tank') {
+          rect(-60,-39+cycle*14,6,8,'#ffbd49')
+        } else if(card.type==='summon') {
+          shock(-56,10,13+cycle*10,'#dfa6ff',2)
+        }
+      }
+      const title=Endless.grade(form?.tier??tier)+' · '+Endless.title(card)
+      label(title,23,-26,c,title.length>9?13:15)
+      if(skill) {
+        label(Aspects.name(form),23,-5,'#fff',17)
+        label(Aspects.trait(form)+' '+Endless.value(card),23,12,Aspects.routes[card.type][2],14)
+      } else if(stat) {
+        const value=Endless.value(card)
+        label(value,23,0,card.flash>0?'#fff7b7':'#fff',value.length>6?18:25)
+      } else {
+        label(Legion.action(card),23,-5,'#fff',16)
+        label(Endless.value(card),23,12,'#ffde74',15)
+      }
     }
-    rect(edge+10,y-34,156,8,'#060a21')
-    const width=Math.round(152*fraction)
-    rect(edge+12,y-32,width,4,color)
-    rect(edge+12,y-32,width,1,'#ffffffa8')
-    if(fraction>0 && next) rect(edge+10+width,y-33,3,6,'white')
-    const hint=next?'差 '+left+' 分 · '+next:'已满阶 · 继续加分'
-    label(hint,x,y-15,'#e9eeff',hint.length>15?12:hint.length>12?14:15)
-    if(item.pulse>0 && item.special===undefined) {
-      const topY=top-14-10*(1-item.pulse/.42)
-      label('进化！',x,topY,color,21)
-      lamp(x-50,y-58,46,color+'50')
+    rect(-79,21,158,5,'#090b22')
+    rect(-79,21,158*fraction,5,trim)
+    const points=compactPoints(card.points)+'/'+compactPoints(next)
+    const pair=card.twin?'/'+Endless.value(card.twin,tier+1):''
+    const hint=points+'  下阶 '+Endless.value(card,tier+1)+pair
+    ctx.save()
+    ctx.font='900 14px "PingFang SC", sans-serif'
+    ctx.scale(Math.min(1,163/ctx.measureText(hint).width),1)
+    label(hint,0,34,'#eff4ff',14)
+    ctx.restore()
+    if(pulse>0) label('升阶！',52,-50-pulse*6,'#fff18d',17)
+    ctx.restore()
+  }
+  function drawLegion(s,t) {
+    const e=s.endless,time=s.elapsed
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(27,111*sy,210,514*sy)
+    ctx.clip()
+    const {tank,heli,summon}=e.force
+    const aura=(u,x,y)=>{
+      const c=Endless.colors[Math.min(7,u.tier)]
+      if(u.tier>1) {
+        lamp(x,y,48,c+'6e')
+        shock(x,y+18,28,c,2)
+      }
+      if(time-u.arrival<1.5) label(Legion.types[u.type][0],x,y<240?y+37:y-43,c,15)
     }
+    if(tank) {
+      const kick=Math.max(0,1-(time-tank.fired)*5)
+      const y=531*sy+kick*7
+      shadow(65,y+28,65)
+      aura(tank,65,y)
+      portrait('tank',65,y,69,t,kick>.6)
+      ctx.save()
+      ctx.translate(65,y)
+      ctx.rotate(tank.angle||0)
+      for(const d of tank.tier>=2?[-8,8]:[0]) {
+        rect(d-6,-37+kick*8,12,31,'#121631')
+        rect(d-4,-35+kick*8,8,27,'#677983')
+        rect(d-3,-34+kick*8,3,24,'#ccddce')
+        rect(d-5,-37+kick*8,10,6,'#ffb344')
+        if(kick>.5) lamp(d,-42,32,'#fff38c')
+      }
+      ctx.restore()
+    }
+    if(heli) {
+      const x=Legion.airX(time),y=142*sy+Math.sin(t*6)*5
+      shadow(x,y+25,65)
+      aura(heli,x,y)
+      portrait('heli',x,y,72,t)
+      const blade=40*Math.cos(t*36)
+      streak(x-blade,y-18,x+blade,y-18,'#befcff',3)
+      for(const d of [-1,1]) lamp(x+d*19,y+10,12,'#52edff')
+    }
+    if(summon) {
+      aura(summon,199,526*sy)
+      shock(199,549*sy,27,'#a378ff',3)
+      portrait('summon',199,526*sy+3*Math.cos(t*5),55,t)
+      lamp(195,496*sy,24,'#c089ffac')
+    }
+    if(e.force.bomber && time-e.force.bomber.arrival<1.5) label('轰炸机 · 沿路投弹',133,211*sy,'#ffcd6d',16)
+    const pos={bike:91,jeep:130,gunner:163,turret:210,sniper:51,rocket:175,carrier:127,mech:72}
+    for(const [k,x] of Object.entries(pos)) {
+      if(!e.force[k]) continue
+      const y=(k==='carrier'?441:k==='mech'?410:480)*sy
+      if(k==='jeep' || k==='turret') {
+        const a=Math.sin(t*5)*.45
+        streak(x,y,x+Math.sin(a)*30,y-Math.cos(a)*30,'#93edff',5)
+      }
+      portrait(k,x,y,k==='mech'?54:38,t)
+    }
+    for(const a of e.pets) {
+      const {x,u}=a,y=a.y*sy
+      const size=40+Math.min(u.tier*4,30)
+      lamp(x,y,size*.78,'#9a55ffaf')
+      shock(x,y+size*.37,size*.4,'#da93ff',2)
+      if(u.tier<=1) MorphArt.draw(ctx,{type:'partner',model:'wolf'},x,y,size,t,true)
+      else if(u.tier<4) {
+        const c=u.tier===2?'#f2eddc':'#a9c4f6'
+        rect(x-12,y-13,24,26,'#251744')
+        rect(x-10,y-17,20,17,c)
+        rect(x-7,y-2,14,6,c)
+        for(const d of [-1,1]) {
+          rect(x+d*5-3,y-10,6,6,'#591b93')
+          rect(x+d*6-2,y+10,5,7+3*Math.sin(t*20*d),c)
+          rect(x+d*13-2,y-2,5,12,c)
+        }
+        for(let i=0;i<3;i++) rect(x-6,y+4+i*3,12,2,c)
+        streak(x+14,y+4,x+18+7*Math.sin(t*14),y-18,'#f2deff',4)
+        if(u.tier===3) {
+          rect(x-12,y-19,24,7,'#8881d6')
+          rect(x-2,y-22,4,22,'#ffdb77')
+        }
+      }
+      else if(u.tier===4) portrait('mech',x,y,size,t)
+      else if(u.tier===5) Beasts.draw(ctx,{species:'boss',hp:1,max:1},x,y,size,t)
+      else MorphArt.draw(ctx,{type:'partner',model:'wyvern'},x,y,size,t,true)
+    }
+    for(const f of e.effects) {
+      const {kind,x,x2,r,color}=f
+      const y=f.y*sy,y2=f.y2*sy,q=Math.max(0,1-f.life/f.total)
+      ctx.globalAlpha=Math.min(1,f.life*13)
+      if(kind==='line' || kind==='aim') {
+        streak(x,y,x2,y2,color||'#ff5252',kind==='aim'?1:4)
+        if(color) streak(x,y,x2,y2,'#fffdda',1.5)
+        lamp(x2,y2,17,color||'#ff5252')
+      } else if(['shell','missile','bullet'].includes(kind)) {
+        const cx=x+(x2-x)*q,cy=y+(y2-y)*q-(kind==='shell'?48:5)*Math.sin(q*Math.PI)
+        const w=kind==='shell'?12:6
+        streak(cx,cy,cx+(x-x2)*.12,cy+28,'#ff802b',w*.65)
+        lamp(cx,cy,w*1.9,'#ffca49')
+        rect(cx-w/2,cy-w/2,w,w+3,'#fffabb')
+        if(f.jet) jet(cx,cy,29)
+      } else if(kind==='blast') {
+        const size=r*Math.sqrt(q)
+        lamp(x,y,r,color+'aa')
+        shock(x,y,size,color,6*(1-q)+1)
+        for(let i=0;i<10;i++) {
+          const a=i*Math.PI/5
+          rect(x-4+size*.7*Math.cos(a),y-5+size*.6*Math.sin(a),8,10,i%2?color:'#fff5be')
+        }
+      } else if(kind==='portal' || kind==='lock') {
+        const radius=kind==='portal'?43:29
+        const c=kind==='portal'?'#c077ff':'#ff585c'
+        shock(x,y,radius,c,3)
+        shock(x,y,radius*.75,c,1)
+        lamp(x,y,radius,c+'88')
+        for(let i=0;i<6;i++) {
+          const a=Math.PI*i/3+t*5
+          streak(x+Math.cos(a)*radius,y+Math.sin(a)*radius*.63,x+Math.cos(a+2.094)*radius,y+Math.sin(a+2.094)*radius*.63,c,2)
+        }
+      } else if(kind==='plane') {
+        const py=(540-q*430)*sy
+        jet(Legion.airX((540-q*430)*.009),py,97)
+      } else if(kind==='bomb') {
+        rect(x-6,y-7,12,16,'#ff7327')
+        rect(x-3,y-4,6,8,'#fffcb2')
+      } else if(kind==='fire') {
+        for(let j=-3;j<=3;j++) lamp(x+j*22,y+12*Math.sin(j+t*16),33,'#ff6226c0')
+      } else if(kind==='beam') {
+        streak(x,104,x,y,'#c148fa',32)
+        streak(x,104,x,y,'#fff',12)
+      } else if(kind==='slash') {
+        for(let d=-1;d<=1;d++) streak(x-25+9*d,y+24,x+20+9*d,y-31,'#edb1ff',4)
+      } else if(kind==='punch') {
+        rect(x-17,y+q*23,34,26,'#92b8cf')
+      } else if(kind==='death') {
+        const slime=f.species==='slime',metal=f.species==='shield',ghost=f.species==='ghost'
+        const c=slime?'#7bff79':metal?'#9bd3ff':ghost?'#c585ff':'#ff863a'
+        for(let i=0;i<12;i++) {
+          const a=i*Math.PI/6
+          const px=x+q*r*.66*Math.cos(a),py=y+q*r*.62*Math.sin(a)+(ghost?-58:39)*q*q
+          if(ghost) lamp(px,py,17,'#ac75ffaa')
+          else rect(px,py,metal?12:6,slime?9:5,i%3?c:'#fffec9')
+        }
+        if(f.species==='boss') shock(x,y,r*q,'#ffcc66',4)
+      }
+      ctx.globalAlpha=1
+    }
+    if(e.combo>=5 && time<e.until) {
+      const tag=e.combo>=1000?'神一般的存在':e.combo>=500?'战场统治者':e.combo>=100?'毁灭风暴':e.combo>=50?'火力压制':e.combo>=20?'势不可挡':e.combo>=10?'疯狂杀戮':'连杀'
+      label(e.combo+' '+tag,132,181*sy,'#ffdf52',19)
+    }
+    ctx.restore()
   }
   function drawClaimLine(s) {
     const y=claimLine*sy
@@ -5139,107 +5965,7 @@ function makeStage(canvas) {
     rect(243,y-3,209,6,'#09132f')
     rect(243,y-2,209,3,c)
     for(let i=0;i<7;i++) rect(252+29*i,y-3,16,2,'#adffff')
-    if(s.x<236 && !s.endless) label('到线自动领取',x,y+18,'#80efff',16)
-  }
-  function drawPreview(s,clock) {
-    const e=s.endless
-    const card=s.rewards[0]
-    const twinAhead=card.twin && card.twin.tier-Endless.rank(card.twin.base)>card.tier-Endless.rank(card.base)
-    const item=twinAhead?card.twin:card
-    const x=lanes[1-s.lane]
-    const y=566*sy
-    const steps=item.tier-Endless.rank(item.base)
-    const {name,color}=Endless.info(item)
-    const tint=s.lane?color:'#83edff'
-    ctx.save()
-    ctx.globalAlpha=Math.min(1,Math.abs(s.x-x)/200)
-    rect(x-93,y-45,186,90,'#090c23ef')
-    rect(x-88,y-49,176,98,'#090c23ef')
-    rect(x-88,y-49,176,2,tint+'96')
-    rect(x-88,y+47,176,2,tint+'96')
-    const r=s.receipt
-    if(r?.evolved && r.life>.2) {
-      const time=r.duration-r.life
-      const learned=r.unlocked
-      const title=learned.length?'觉醒 · '+learned[Math.min(learned.length-1,Math.floor(time*learned.length/2.15))]:
-        r.rare?'★ 超级强化 ★':'火力进化'
-      const changes=[]
-      const values=['rate','count','size','pierce','bounce']
-      for(const [i,key] of values.entries()) {
-        const digits=key==='rate' || key==='size'?1:0
-        const prev=r.before[key].toFixed(digits),after=r.after[key].toFixed(digits)
-        if(r.after[key]>r.before[key] && prev!==after) changes.push(Endless.attributes[i]+'  '+prev+' → '+after)
-      }
-      label(title,x,y-31,learned.length || r.rare?'#ffdc55':'#91eeff',18)
-      const offset=changes.length>3 && time>1.15?3:0
-      const lines=changes.slice(offset,offset+3)
-      if(lines.length<3) lines.push(Arsenal.formationName(r.after.count))
-      lines.forEach((line,n)=>label(line,x,y-7+n*20,n===0?'#fff':'#a3ffdb',line.length>14?13:16))
-    } else if(s.lane) {
-      const pulse=Math.sin(card.pulse/.42*Math.PI)
-      if(pulse>0) lamp(x-55,y-12,58,color+'89')
-      rewardArt(ctx,item.type,item.tier,x-55,y-10,50+10*pulse,clock,item.form)
-      const heading=steps?(item.super?'★ 超级强化':'↑ '+steps+' 阶 · 待领取'):'第 '+item.tier+' 阶'
-      label(heading,x+24,y-27,steps?'#ffe779':'#bdc3e7',14)
-      label(name,x+24,y-3,color,name.length>6?14:17)
-      const effect=card.pulse>0 && card.giftText?card.giftText:Endless.trait(item)
-      label(effect,x,y+28,'#f8faff',effect.length>10?14:16)
-    } else {
-      const a=e.active
-      const stage=Math.floor(s.elapsed/2.5)%2?e.round.title:Arsenal.formationName(a.count)
-      label(stage,x,y-30,e.round.frenzy?'#ff7786':'#ffcd65',18)
-      label(a.rate.toFixed(1)+' 轮/秒 · '+a.count+' 发',x,y-7,'#fff',15)
-      label('穿透 '+a.pierce+' · 反弹 '+a.bounce,x,y+14,'#91e5ff',15)
-      label('弹径 '+a.size.toFixed(1)+' · 弹速 '+a.speed,x,y+33,'#c0bcf4',13)
-    }
-    ctx.restore()
-  }
-  function drawTransfer(r,s,clock) {
-    const t=(r.duration-r.life)/.58
-    if(t>=1 && t<1.84) {
-      const u=(t-1)/.84
-      ctx.globalAlpha=1-u
-      shock(s.x,s.heroY*sy,44+56*u,'#fff49b',5)
-      shock(s.x,s.heroY*sy,36+45*u,r.color,9)
-      ctx.globalAlpha=1
-    }
-    if(t>=1) return
-    const x=lanes[1]+(s.x-lanes[1])*t
-    const y=claimLine*sy+(s.heroY-claimLine)*sy*t+10*(1-t)
-    const size=32+24*Math.sin(t*Math.PI)
-    lamp(x,y,size,r.color+'8a')
-    rewardArt(ctx,r.type,r.tier,x,y,size,clock,r.form)
-    for(let i=0;i<8;i++) {
-      const a=i*Math.PI/4+clock*3
-      rect(x+Math.cos(a)*size*.63-2,y+Math.sin(a)*size*.63-2,4,4,'#fff4a7')
-    }
-  }
-  function drawReceipt(r,clock) {
-    const x=lanes[1]
-    const y=claimLine*sy-37
-    ctx.globalAlpha=Math.min(1,r.life*4)
-    if(r.extra || r.evolved) {
-      rect(x-92,y-30,184,59,'#0d102def')
-      rect(x-92,y-30,3,59,r.color)
-      rewardArt(ctx,r.type,r.tier,x-66,y,37,clock,r.form)
-      label(r.text,x+19,y-17,r.color,16)
-      const detail=r.extra || Endless.trait(r)
-      if(detail.length>14) {
-        label(detail.split(' ').slice(0,2).join(' '),x+19,y+1,'#acf6ff',12)
-        label(detail.split(' ')[2],x+19,y+17,'#acf6ff',13)
-      } else label(detail,x+19,y+1,'#acf6ff',detail.length>10?12:15)
-      if(r.points && detail.length<=14) label('+'+compactPoints(r.points),x+19,y+18,'#ffe76b',15)
-      ctx.globalAlpha=1
-      return
-    }
-    rect(x-92,y-19,184,47,'#0d102de8')
-    rect(x-92,y-19,3,47,r.color)
-    rewardArt(ctx,r.type,r.tier,x-64,y+4,39,clock,r.form)
-    const message=r.text.length>7?r.text:'已领 · '+r.text
-    const size=Math.min(18,139/message.length)
-    label(message,x+19,y+(r.points?-3:5),r.color,size)
-    if(r.points) label('+'+r.points,x+19,y+17,'#ffe76b',16)
-    ctx.globalAlpha=1
+    if(s.x<236 && !s.receipt) label('到线自动领取',x,y+18,'#80efff',16)
   }
   function drawPods(x,y,count,clock,hot) {
     if(count<17) return
@@ -5272,48 +5998,13 @@ function makeStage(canvas) {
     const firing=s.kick>0 || ready
     shadow(x,y+35,92)
     lamp(x,y,82,'#169dff38')
-    const gear=s.endless?.forms
-    if(gear?.vehicle) {
-      MorphArt.draw(ctx,gear.vehicle,x,y,96,clock,firing)
-    } else if(s.vehicle<0) {
-      Sprites.hero(ctx,x,y,92,Math.min(5,1+s.weapon),clock,firing)
-    } else {
-      const vehicle=s.vehicle>=forms.vehicle.length?Advanced:Motors
-      vehicle.draw(ctx,'vehicle',s.vehicle,x,y,96,clock,firing)
-    }
-    const count=s.endless?s.endless.units.length:s.allies
-    for(let i=0;i<count;i++) {
-      const pos=formation(i,count,s.partner>=0)
-      const rank=s.endless?.units[i].rank
-      if(gear?.team) {
-        MorphArt.draw(ctx,gear.team,x+pos.x,y+pos.y,pos.size,clock+i*.2,firing)
-        if(rank) rect(x+pos.x-pos.size*.24,y+pos.y+pos.size*.4,pos.size*.48,2,quality[Math.min(6,rank+2)])
-      } else if(rank) Advanced.unit(ctx,rank,x+pos.x,y+pos.y,pos.size,clock+i*.2,firing)
-      else Sprites.hero(ctx,x+pos.x,y+pos.y,pos.size,1,clock+i*.2,firing)
-    }
-    if(gear?.partner) {
-      MorphArt.draw(ctx,gear.partner,x+71,y-34+Math.sin(clock*5)*2,46,clock,s.partnerTimer>.41)
-    } else if(s.partner>=0) {
-      const partner=s.partner>=forms.partner.length?Advanced:Motors
-      partner.draw(ctx,'partner',s.partner,x+71,y-34+Math.sin(clock*5)*2,46,clock,s.partnerTimer>.41)
-    }
+    Sprites.hero(ctx,x,y,92,Math.min(5,1+s.weapon),clock,firing)
     if(s.endless) drawPods(x,y,s.endless.active.count,clock,firing)
-    const defense=defenseText(s)
-    if(defense) {
-      const color=s.invincible>0?'#ffd336':s.reflect?'#e598ff':'#66e6ff'
-      lamp(x,y,74,color+'55')
-      ctx.beginPath()
-      ctx.ellipse(x,y,50,50,0,0,Math.PI*2)
-      ctx.strokeStyle=color
-      ctx.lineWidth=2
-      ctx.stroke()
-      label(defense,x,y+56,color,16)
-    }
   }
   const preview=[
-    {...reward('weapon',429),tier:3,points:96,special:'gold',form:{type:'weapon',model:'gatling',element:'fire'}},
-    {...reward('partner',318),tier:1,points:18,special:'rainbow',form:{type:'partner',model:'wyvern'}},
-    {...reward('ammo',207),tier:2,points:38,special:'',form:{type:'ammo',model:'spiral'}}
+    {...Endless.makeCard('rift',429),tier:4,points:682},
+    {...Endless.makeCard('sword',318,'gold'),tier:2,points:115},
+    {...Endless.makeCard(1,207),tier:0,points:12}
   ]
   const showcase=[
     {species:'rex',kind:2,x:133,y:319,size:115,hp:10,max:10},
@@ -5321,13 +6012,6 @@ function makeStage(canvas) {
     {species:'spider',kind:2,x:173,y:218,size:82,hp:10,max:10},
     {species:'ghost',kind:0,x:137,y:145,size:60,hp:10,max:10}
   ]
-  const bulletColors={
-    laser:'#ff8d47', electric:'#69dafa', doom:'#ff5d71', ally:'#6bfe9d',
-    fan:'#f771ff',volley:'#60dbff',partner:'#cc92ff',rocket:'#ff7645',
-    plasma:'#ff7496',rail:'#a6f8ff',nova:'#ff55dd',gravity:'#ac8eff',hole:'#9355ff',
-    star:'#ffb935',rift:'#61ffcd',genesis:'#ffe88e',spiral:'#d578ff',tracking:'#81ff91',
-    split:'#ff9948',multi:'#72deff'
-  }
   function streak(x,y,x2,y2,color,width) {
     ctx.lineWidth=width
     ctx.strokeStyle=color
@@ -5533,21 +6217,27 @@ function makeStage(canvas) {
       highlight.addColorStop(1,c+'33')
       rect(s.lane?244:29,barrier,207,h*.88-barrier,highlight)
     }
+    const casts=s.endless?.casts
+    const dense=casts && casts.length>3
+    if(dense) AspectArt.draw(ctx,casts,sy,s.elapsed)
     if(s.endless) drawBarrage(s,clock)
     if(ready) showcaseFire(clock)
     drawClaimLine(s)
-    if(s.endless) drawPreview(s,clock)
+
     const rewards=ready?preview:s.rewards
     for(const item of rewards) {
       const active=!ready && s.lane===1 && item===rewards[0]
       drawReward(item,clock,active)
     }
     const enemies=ready?showcase:s.enemies
+    ctx.save()
+    const shake=s.endless?.shake||0
+    if(shake) ctx.translate(Math.sin(clock*134)*shake*22,Math.cos(clock*163)*shake*17)
     if(s.endless) for(const m of enemies) warning(m,clock)
     for (const m of enemies) {
       const w=m.size||sizes[m.kind]
-      const x=m.x
-      const y=m.y*sy+Math.sin(clock*4+x)*2
+      const x=m.x+Math.sin(clock*83)*(m.flash||0)*4
+      const y=m.y*sy+Math.sin(clock*4+x)*2-(m.flash||0)*7
       shadow(x,m.y*sy+w*.43,w)
       if(m.elite) lamp(x,y,w*.88,'#ffae4366')
       if(m.drag>0) lamp(x,y,w,'#a373ffb5')
@@ -5562,6 +6252,7 @@ function makeStage(canvas) {
         const top=Math.max(y-w*.55-5,.16*h)
         rect(x-width/2-2,top-2,width+4,10,'#0d0b22')
         rect(x-width/2,top,width,6,'#5c254a')
+        if(m.bar>m.hp) rect(x-width/2,top,width*m.bar/m.max,6,'#fff5d3')
         rect(x-width/2,top,Math.ceil(width*m.hp/m.max),6,m.elite?'#ffbb38':'#ff5777')
         if(m.armor>0) rect(x-width/2,top-4,Math.ceil(width*m.armor/m.maxArmor),4,'#5de7ff')
         if(m.elite) {
@@ -5570,17 +6261,11 @@ function makeStage(canvas) {
         }
       }
     }
+    ctx.restore()
     drawSquad(s,ready,clock)
-    const shots=ready || s.endless?[]:s.shots
-    for (const shot of shots) {
-      const y=shot.y*sy
-      const color=bulletColors[shot.effect] || '#ffb419'
-      const big=['rocket','doom','nova','star','hole','genesis'].includes(shot.effect)
-      const length=shot.effect==='laser'||shot.effect==='rail'?55:big?24:shot.effect==='ally'?8:14
-      const width=big?12:length<12?4:7
-      if(length>=12) lamp(shot.x,y,18,color+'75')
-      rect(shot.x-width/2,y-4,width,length,color)
-      rect(shot.x-width*.25,y-6,Math.ceil(width*.5),length*.9,'#ffffca')
+    if(s.endless) {
+      if(!dense) AspectArt.draw(ctx,casts,sy,s.elapsed)
+      drawLegion(s,clock)
     }
     if(s.blast>0) {
       for(let i=0;i<6;i++) {
@@ -5625,8 +6310,23 @@ function makeStage(canvas) {
     }
     ctx.globalAlpha=1
     if(s.receipt) {
-      if(s.receipt.evolved) drawTransfer(s.receipt,s,clock)
-      drawReceipt(s.receipt,clock)
+      const {color,messages}=s.receipt
+      const y=515*sy
+      const width=202
+      ctx.globalAlpha=Math.min(1,s.receipt.life*3)
+      rect(246,y,width,messages.length*23+10,'#0b0a24ec')
+      rect(246,y,width,3,color)
+      messages.forEach((msg,i)=>label(msg,347,y+17+23*i,color,Math.min(16,201/msg.length)))
+      ctx.globalAlpha=1
+    }
+    const banner=s.endless?.banner
+    if(banner) {
+      ctx.globalAlpha=Math.min(1,banner.life*4,(1.56-banner.life)*6)
+      rect(81,191*sy,318,46,'#150939ed')
+      rect(81,191*sy,318,2,'#ffdd79')
+      rect(81,191*sy+44,318,2,'#ba78ff')
+      label('✦ 融合觉醒 · '+banner.title+' ✦',240,191*sy+23,'#ffebad',22)
+      ctx.globalAlpha=1
     }
     if(s.hurt>0) rect(26,0,428,h,'rgba(255, 29, 70,'+s.hurt+')')
     ctx.restore()
@@ -5807,8 +6507,7 @@ function monster(kind,y,x,hp,speed) {
 function newGame() {
   return {
     score:0, wave:1, lives:3, maxLives:3, lane:0, x:lanes[0], heroY:514,
-    weapon:0, ammo:-1, vehicle:-1, partner:-1, allies:0, shield:0, reflect:0, invincible:0,
-    nextAlly:0, allyTimer:0, ammoTimer:0, motorTimer:0, partnerTimer:0, receipt:null,
+    weapon:0, ammo:-1, receipt:null,
     hurt:0, blast:0, cooldown:0, kick:0, victory:0, elapsed:0, next:0, spawn:.33,
     shots:[], fx:[], enemies:[], rewards:[]
   }
@@ -5829,9 +6528,9 @@ function hud() {
     MorphArt.draw(ctx,gun,32,32,62,0)
     thumbnail.dataset.form=gun.model+gun.element
   }
-  const ammo=s.ammo>=0?Endless.name('ammo',s.ammo):''
-  $('squad').textContent=(s.allies+1)+' 人 · '+(ammo||'基础弹')
-  $('waveBest').textContent=bestWave?'纪录 '+bestWave+' 波':'无尽模式 · 无限进化'
+  const a=s.endless?.active
+  $('squad').textContent=a?a.count+'发 · '+(a.rate>99?Math.round(a.rate):a.rate.toFixed(1))+'轮/秒':''
+  $('waveBest').textContent=bestWave?'纪录 '+bestWave+' 波':'V5.1 · 万象火力'
   $('score').classList.toggle('long',s.score>=1000000)
   $('best').classList.toggle('long',bestEndless>=1000000)
   const hearts=$('hearts')
@@ -5896,6 +6595,14 @@ function burst(x,y,color,n,speed) {
 function destroy(m) {
   const points=[80,50,150,2000][m.kind]
   state.score+=points
+  const e=state.endless
+  e.kills++
+  e.combo=state.elapsed<e.until?e.combo+1:1
+  e.until=state.elapsed+2.1
+  const boss=m.kind===3
+  e.shake=Math.max(e.shake,boss?.32:m.elite?.2:.045)
+  if(boss || m.elite) e.stop=boss?.12:.04
+  Legion.fx(state,'death',m.x,m.y,boss?.65:.32,{species:m.species,r:m.size||62})
   Invasion.death(state,m)
   if(m.kind===3) {
     const hasOtherBoss=state.enemies.some(t=>t!==m && t.kind===3 && t.hp>0)
@@ -5916,9 +6623,6 @@ function destroy(m) {
   burst(m.x,m.y,colors[m.kind],20,180)
   caption('+'+points,m.x,Math.max(173,m.y-6),'#ffd949',19)
 }
-const hpScale=[1,2.1,3.6,5.7,6.4]
-const speeds=[55,64,74,86,94]
-const intervals=[1.54,1.35,1.16,1.03,1]
 function nextRow() {
   const s=state
   const round=s.endless.round
@@ -5946,30 +6650,11 @@ function advance(dt) {
     if(m.hp<=0) continue
     Endless.status(m,dt)
     if(s.victory>0) return
-    Invasion.step(s,m,s.endless.slow>0?dt*.55:dt)
+    Invasion.step(s,m,dt)
+    if(m.bar>m.hp) m.bar=Math.max(m.hp,m.bar-m.max*dt*1.7)
     m.flash=Math.max(0,m.flash-7*dt)
     if(m.hp<=0 || m.y+(m.size||sizes[m.kind])*.39<claimLine) continue
     m.hp=0
-    const absorbed=m.kind!==3 && (s.invincible>0 || s.reflect>0 || s.shield>0)
-    if(absorbed) {
-      let effect='无敌'
-      if(s.invincible<=0 && s.reflect>0) {
-        s.reflect--
-        const reflectDamage=30*(1+.15*s.endless.guard)
-        effect='反伤'
-        for(const other of s.enemies) {
-          if(other.hp>0 && other.y>112) damageMonster(other,reflectDamage)
-        }
-      } else if(s.invincible<=0) {
-        s.shield--
-        effect='格挡'
-      }
-      Endless.block(s)
-      burst(m.x,m.y,'#7eeaff',22,145)
-      caption(effect,m.x,476,'#7eeaff',22)
-      tone(360,825,.19,.045,'sine')
-      continue
-    }
     s.lives=m.kind===3?0:s.lives-1
     s.hurt=.38
     tone(210,39,.37,.07,'sawtooth')
@@ -5996,13 +6681,33 @@ const guns=[
   {delay:.12,  damage:3, ports:[0], effect:'electric'},
   {delay:.11,  damage:4, ports:[0], effect:'doom'}
 ]
+const damageLabel=new Intl.NumberFormat('zh-CN',{notation:'compact',maximumFractionDigits:1})
 function damageMonster(m,damage,shot) {
   if(!Invasion.hittable(m)) return
   damage=Invasion.damage(state,m,damage,shot)
+  const e=state.endless
+  const source=shot?.source||'主角'
+  const dealt=Math.min(m.hp,damage)
+  e.totals[source]=(e.totals[source]||0)+dealt
+  e.peak=Math.max(e.peak,dealt)
+  if(!m.bar || m.bar<m.hp) m.bar=m.hp
   m.hp-=damage
+  const last=m.popup
+  if(last && last.life>.28) {
+    last.amount+=damage
+    if(shot?.crit) last.crit=true
+  } else {
+    m.popup={amount:damage,crit:shot?.crit,life:.53,dx:0,dy:-53,x:Math.max(67,Math.min(192,m.x+26)),y:Math.max(168,m.y-23)}
+    state.fx.push(m.popup)
+  }
+  const popup=m.popup
+  popup.text=(popup.crit?'暴击 ':'')+(popup.amount>=10000?damageLabel.format(popup.amount):Math.ceil(popup.amount))
+  popup.color=popup.crit?'#ffe43f':shot?.pierce?'#69efff':shot?.source?'#ffa762':'#fff'
+  popup.size=popup.crit?22:17
+  if(shot?.crit) e.shake=Math.max(.09,e.shake)
   const flash=m.flash<.12
   if(flash) {
-    m.flash=.54
+    m.flash=.82
     burst(m.x,m.y+(m.size||sizes[m.kind])*.36,'#ffbd2b',3,93)
   }
   if(m.hp<=0) {
@@ -6012,11 +6717,15 @@ function damageMonster(m,damage,shot) {
 }
 function tick(dt) {
   const s=state
+  if(s.endless.stop>0) {
+    s.endless.stop-=dt
+    return
+  }
+  s.endless.shake=Math.max(0,s.endless.shake-dt)
   s.elapsed+=dt
   s.heroY=Math.min(562,s.heroY+dt*250)
   s.kick=Math.max(0,s.kick-dt)
   s.hurt=Math.max(0,s.hurt-dt*1.3)
-  s.invincible=Math.max(0,s.invincible-dt)
   s.blast=Math.max(0,s.blast-dt)
   if(s.receipt) {
     s.receipt.life-=dt
@@ -6034,7 +6743,7 @@ function tick(dt) {
     if(s.victory<=0) Endless.nextWave()
     return
   }
-  Endless.heal(s,dt)
+  Endless.update(s,dt)
   advance(dt)
   if(mode!=='playing' || s.victory>0) return
   const dx=lanes[s.lane]-s.x
@@ -6047,40 +6756,37 @@ function tick(dt) {
 const isMatch = () => mode==='playing'||mode==='paused'
 function showEndlessLoadout(s) {
   const e=s.endless
-  const titles={weapon:'武器',team:'军团',ammo:'弹幕',vehicle:'载具',partner:'伙伴',defense:'防御'}
-  $('loadout').replaceChildren(...rewardOrder.map(type=>{
+  const total=Object.values(e.totals).reduce((a,b)=>a+b,0)
+  const list=Object.entries(e.totals).sort((a,b)=>b[1]-a[1])
+  $('loadout').replaceChildren(...list.map(([title,damage])=>{
     const row=document.createElement('div')
-    const title=document.createElement('span')
-    title.textContent=titles[type]
-    const level=Endless.rank(e.progress[type])
-    const next=document.createElement('small')
-    next.textContent=e.progress[type]+' / '+Endless.cost(level+1)
-    let value
-    if(type==='team') value=(e.forms.team?Endless.name(type,level)+' · ':'')+(s.allies+1)+'人'
-    else if(type==='defense') value=e.guard>=0?Endless.name(type,e.guard):'暂无'
-    else value=Endless.name(type,s[type])
-    row.append(title,value,next)
+    const unit=Object.values(e.force).find(u=>Legion.types[u.type][0]===title)
+    const skill=Object.values(e.aspects).find(a=>a.source===title)
+    const fused=e.fusions[title]
+    const name=document.createElement('span')
+    if(skill) name.textContent=title+' Lv.'+skill.level
+    else if(fused) name.textContent='✦ '+title
+    else name.textContent=title+(unit?' Lv.'+unit.level:' · '+Endless.name())
+    const note=document.createElement('small')
+    if(skill) {
+      name.style.color=Aspects.routes[skill.type][2]
+      note.textContent=Endless.grade(skill.tier)+' · '+Aspects.name(skill)+' · '+Aspects.trait(skill)
+    } else if(fused) note.textContent=Aspects.routes[fused.type][0]+' × '+Aspects.routes[fused.extra][0]
+    else note.textContent=unit?Legion.action(unit):Arsenal.formationName(e.active.count)
+    const percent=Math.round(100*damage/(total||1))
+    row.style.borderBottom='3px solid #383762'
+    row.style.borderImage='linear-gradient(90deg,#76e9ff '+percent+'%,#383762 '+percent+'%) 1'
+    row.append(name,'伤害 '+percent+'%',note)
     return row
   }))
-  const buffs=e.buffs.map((n,i)=>Endless.buffText(i,n))
-  const troops=['队员','精英','超级战士','战争机器'].map((name,i)=>{
-    const n=e.units.filter(u=>Math.min(u.rank,3)===i).length
-    return n?name+' ×'+n:''
-  }).filter(Boolean)
+  const buffs=e.growth.slice(5).map((n,i)=>n?Endless.attributes[i+5]+' +'+n+Endless.units[i+5]:'').filter(Boolean)
   const a=e.active
-  const gun=e.forms.weapon
-  const detail=Arsenal.formationName(a.count)+(gun?' · '+Endless.trait({type:'weapon',form:gun}):'')
+  const detail='击杀 '+e.kills+' · 单次最高伤害 '+Math.ceil(e.peak)
   const combos=e.combos.length?'觉醒 '+e.combos.length+'/7  '+e.combos.join(' · '):''
   const stats='射速 '+a.rate.toFixed(1)+' 轮/秒 · 每轮 '+a.count+' 发 · 弹径 '+a.size.toFixed(1)
   const hits='穿透 '+a.pierce+' 次 · 反弹 '+a.bounce+' 次 · 弹速 '+Math.round(a.speed)
   $('runInfo').textContent=['第 '+s.wave+' 波 · '+e.round.title+' · 最远 '+Math.max(bestWave,s.wave)+' 波',
-    detail,stats,hits,combos,troops.join('　'),buffs.join('　')].filter(Boolean).join('\n')
-}
-function defenseText(s) {
-  if(s.invincible>0) return '无敌 '+Math.ceil(s.invincible)+'s'
-  if(s.reflect>0) return '反伤 ×'+s.reflect
-  if(s.shield>0) return '护盾 ×'+s.shield
-  return ''
+    detail,stats,hits,combos,buffs.join('　')].filter(Boolean).join('\n')
 }
 function display() {
   const playing=mode==='playing'
@@ -6135,7 +6841,7 @@ function saveEndless() {
 function finish() {
   const record=saveEndless()
   mode='lost'
-  $('result').textContent='无尽模式 · 第 '+state.wave+' 波 · '+(1+state.allies)+' 人'
+  $('result').textContent='无尽模式 · 第 '+state.wave+' 波 · '+state.endless.kills+' 击杀'
   pixelLabel($('points'),scoreString(state.score))
   $('recordText').textContent='最远 '+bestWave+' 波 · '+(record?'新高分！':'最高分 '+scoreString(bestEndless))
   jingle([294,220,165,110])
@@ -6207,7 +6913,7 @@ $('game').addEventListener('pointermove',e=>{
   if($('game').hasPointerCapture(e.pointerId)) point(e)
 })
 document.addEventListener('keydown',e=>{
-  if(Leaderboard.visible || e.metaKey || e.ctrlKey || e.altKey) return
+  if(Leaderboard.visible || $('atlas').open || e.metaKey || e.ctrlKey || e.altKey) return
   if(e.code==='Escape' || e.code==='KeyP') {
     if (e.repeat) return
     if(mode==='help') guide()
@@ -6248,6 +6954,71 @@ function animate(now) {
   requestAnimationFrame(animate)
 }
 requestAnimationFrame(animate)
+</script>
+  <script>
+// Sandbox the animated catalogue from the current run and its score.
+;(()=>{
+  const panel=$('atlas'),scene=$('atlasScene'),ctx=scene.getContext('2d')
+  const tabs=Array.from($('atlasTabs').children)
+  const grades=Array.from($('atlasGrades').children)
+  const list=$('atlasList')
+  const targets=[{x:129,y:299,species:'rex'},{x:73,y:204,species:'hound'},{x:185,y:191,species:'spider'}]
+  let fusion=false,index=0,tier=7,event,frame,started
+  function update() {
+    const [type,extra,source]=fusion?Aspects.pairs[index]:[Aspects.keys[index]]
+    const route=Aspects.routes[type]
+    const a={type,extra,source,tier:fusion?6:tier,variant:fusion?1:tier<2?0:tier%3}
+    const stats={count:a.tier>3?5:1,pierce:a.tier>1?2:0,bounce:a.tier>3?2:0,split:a.tier>3?3:0,splash:0,size:6+a.tier}
+    event=Aspects.cast(a,targets,stats,0)
+    $('atlasName').textContent=source||Endless.grade(tier)+' · '+Aspects.name(a)
+    $('atlasName').style.color=route[2]
+    $('atlasInfo').textContent=fusion?route[0]+' ＋ '+Aspects.routes[extra][0]+' · 均达稀有自动觉醒':route[4].replaceAll(' ',' / ')+'　基础间隔 '+route[1]+' 秒'
+    for(const [i,button] of [...list.children].entries()) button.setAttribute('aria-pressed',String(index===i))
+    grades.forEach((g,i)=>g.setAttribute('aria-pressed',String(i===tier)))
+    started=performance.now()
+  }
+  function show(isFusion) {
+    fusion=isFusion
+    index=0
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(Boolean(i)===fusion)))
+    $('atlasGrades').hidden=fusion
+    const entries=fusion?Aspects.pairs:Aspects.keys
+    list.replaceChildren(...entries.map((entry,i)=>{
+      const k=fusion?entry[0]:entry
+      const b=document.createElement('button')
+      b.style.setProperty('--tone',Aspects.routes[k][2])
+      b.textContent=fusion?entry[2]:Aspects.routes[k][0]
+      b.onclick=()=>{index=i;update()}
+      return b
+    }))
+    update()
+  }
+  function render(now) {
+    if(!panel.open) return
+    const t=now/1000
+    event.age=((now-started)/1000*.8)%(event.duration+.19)
+    ctx.setTransform(2,0,0,2,-44,-207)
+    ctx.imageSmoothingEnabled=false
+    ctx.fillStyle='#100e2c'
+    ctx.fillRect(22,103,224,452)
+    ctx.fillStyle='#25204b'
+    for(let x=28;x<240;x+=21) ctx.fillRect(x,108,1,436)
+    for(let y=105;y<550;y+=21) ctx.fillRect(25,y,216,1)
+    for(const m of targets) Beasts.draw(ctx,{species:m.species,hp:1,max:1},m.x,m.y,m.species==='rex'?85:57,t)
+    Sprites.hero(ctx,133,517,70,2,t,true)
+    if(event.age<event.duration) AspectArt.draw(ctx,[event],1,t)
+    frame=requestAnimationFrame(render)
+  }
+  grades.forEach((g,i)=>g.onclick=()=>{tier=i;update()})
+  tabs.forEach((tab,i)=>tab.onclick=()=>show(Boolean(i)))
+  $('openAtlas').onclick=()=>{
+    panel.showModal()
+    show(false)
+    frame=requestAnimationFrame(render)
+  }
+  $('atlasClose').onclick=()=>panel.close()
+  panel.onclose=()=>cancelAnimationFrame(frame)
+})()
 </script>
 </body>
 </html>
