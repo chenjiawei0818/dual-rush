@@ -265,6 +265,9 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
 #boardRows span:last-child {font:bold clamp(14px,4.7cqw,17px) monospace; color:#ffe363}
 #boardRows .longScore:last-child {font-size:clamp(10px,3.52cqw,14px)}
 #boardRows li.boardMine {background:#133453; color:#75f8ff; box-shadow:inset 3px 0 var(--cyan)}
+
+#boardNetwork {color:var(--cyan); font-size:.85em; margin-top:.6em}
+#boardNetwork:empty {display:none}
 </style>
 </head>
 <body class="endless">
@@ -6334,7 +6337,7 @@ function makeStage(canvas) {
   return {resize, draw}
 }
 </script>
-  <script>const BOARD_URL='https://dual-rush-scores-0818.tutask8537.chatgpt.site/api/scores'</script>
+  <script>const BOARD_URL="https://dual-rush-0818.netlify.app/api/scores"</script>
   <script>
 // The board opens from the home screen or with a snapshot of one finished run.
 const Leaderboard=(()=>{
@@ -6358,6 +6361,7 @@ const Leaderboard=(()=>{
       <p id="boardPrivacy">无需登录，提交后昵称和成绩将公开</p>
     </form>
     <p id="boardFeedback" role="status" hidden></p>
+    <p id="boardNetwork" role="status"></p>
     <div class="boardBar">
       <span id="boardRule">先比波次，同波再比得分<br>同名只保留最佳成绩，显示前 20 名</span>
       <button id="boardRefresh">
@@ -6378,8 +6382,24 @@ const Leaderboard=(()=>{
   const rows=get('boardRows'),notice=get('boardNotice'),feedback=get('boardFeedback')
   let session
 
+  const pendingPrefix='dual-rush-pending-v1-'
+  const network=get('boardNetwork')
+
+  function pendingRuns() {
+    const list=[]
+    try {
+      for(const key of Object.keys(localStorage)) {
+        if(!key.startsWith(pendingPrefix)) continue
+        const run=JSON.parse(localStorage.getItem(key))
+        if(run) list.push(run)
+      }
+    } catch {}
+    return list
+  }
+
   async function request(run) {
-    const url=new URL(BOARD_URL,document.baseURI)
+    const localPreview=location.protocol==='file:' && BOARD_URL==='/api/scores'
+    const url=new URL(BOARD_URL,localPreview?'http://localhost:8891':document.baseURI)
     const controller=new AbortController()
     const timer=setTimeout(()=>controller.abort(),12000)
     const options={credentials:'omit',cache:'no-store',signal:controller.signal}
@@ -6391,6 +6411,7 @@ const Leaderboard=(()=>{
     try {
       const response=await fetch(url,options)
       const data=await response.json()
+      if(response.status===400) return {error:data.error||'请检查成绩信息',invalid:true}
       if(!response.ok || !Array.isArray(data.entries)) return {error:data.error||'排行榜暂时不可用，请重试'}
       return data
     } catch {
@@ -6424,7 +6445,7 @@ const Leaderboard=(()=>{
     const s=session
     form.hidden=!s.run || s.sent
     submit.disabled=input.disabled=s.sending
-    submit.textContent=s.sending?'提交中…':'提交成绩'
+    submit.textContent=s.sending?'提交中…':s.retry?'补交成绩':'提交成绩'
     feedback.hidden=!s.message
     feedback.textContent=s.message||''
     feedback.classList.toggle('boardError',!s.sent)
@@ -6436,8 +6457,25 @@ const Leaderboard=(()=>{
     rows.replaceChildren()
     notice.hidden=false
     get('boardMessage').textContent='正在读取排行榜…'
+    network.textContent=''
     const data=await request()
-    if(dialog.open && s===session && ticket===s.ticket) render(data)
+    if(!dialog.open || s!==session || ticket!==s.ticket) return
+    showBoard(data)
+  }
+
+  function showBoard(data) {
+    network.textContent=data.error?'连接失败':'已连接 · 实时好友榜'
+    try {
+      if(!data.error) localStorage.setItem('dual-rush-cache-v1',JSON.stringify({entries:data.entries,time:Date.now()}))
+      else {
+        const cache=JSON.parse(localStorage.getItem('dual-rush-cache-v1'))
+        if(cache?.entries?.length) {
+          network.textContent='离线 · 缓存于 '+new Date(cache.time).toLocaleString()
+          return render(cache)
+        }
+      }
+    } catch {}
+    render(data)
   }
 
   form.onsubmit=async event=>{
@@ -6456,18 +6494,38 @@ const Leaderboard=(()=>{
     s.sending=true
     receipt()
     const {wave,score}=s.run
-    const data=await request({name,mode:'endless',wave,score})
+    const run={name,mode:'endless',wave,score}
+    const key=pendingPrefix+JSON.stringify(run)
+    let saved=false
+    try {
+      localStorage.setItem(key,JSON.stringify(run))
+      saved=true
+    } catch {}
+    const data=await request(run)
+    if(!data.error || data.invalid) {
+      try {localStorage.removeItem(key)} catch {}
+    }
     if(s!==session || !dialog.open) return
     s.sending=false
-    if(data.error) s.message=data.error
+    if(data.invalid) {
+      s.message=data.error
+      s.retry=false
+      input.readOnly=false
+    } else if(data.error) {
+      s.message=data.error+(saved?' · 已存本机，可从首页好友榜补交':' · 未能保存，请留在此页重试')
+      s.retry=true
+      input.readOnly=saved
+      network.textContent=''
+    }
     else {
       s.sent=true
       s.name=name
       const rank=data.rank?' · 提交时第 '+data.rank+' 名':''
       s.message=name+' · '+(data.improved===false?'已保留最佳成绩':'提交成功')+rank
       try {localStorage.setItem('dual-rush-name',name)} catch {}
+      if(pendingRuns().length) s.message+=' · 重开好友榜可继续补交'
       s.ticket++
-      render(data)
+      showBoard(data)
     }
     receipt()
   }
@@ -6476,10 +6534,15 @@ const Leaderboard=(()=>{
 
   function open(run=null) {
     if(dialog.open) return
-    session={run,ticket:0,sending:false,sent:false}
+    const pending=pendingRuns()
+    const retry=!run && pending.length>0
+    if(retry) run=pending[0]
+    session={run,retry,ticket:0,sending:false,sent:false}
     input.value=''
     try {input.value=localStorage.getItem('dual-rush-name')||''} catch {}
-    if(run) get('boardRun').textContent='本局 · 第 '+run.wave+' 波 · '+run.score+' 分'
+    if(retry) input.value=run.name
+    input.readOnly=retry
+    if(run) get('boardRun').textContent=(retry?'待补交 '+pending.length+' 局':'本局')+' · 第 '+run.wave+' 波 · '+run.score+' 分'
     receipt()
     dialog.showModal()
     dialog.scrollTop=0
