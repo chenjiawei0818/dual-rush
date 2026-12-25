@@ -319,7 +319,7 @@ h3 {gap:.48em; justify-content:flex-start; font-size:1.15em; margin:1em 0 .3em}
       </div>
     </div>
     <nav aria-label="游戏设置">
-      <button class="square" id="sound" aria-label="关闭音效" title="关闭音效"><svg><use href="#speaker"/></svg></button>
+      <button class="square" id="sound" aria-label="关闭音乐和音效" title="关闭音乐和音效"><svg><use href="#speaker"/></svg></button>
       <button class="square" id="help" aria-label="游戏说明" title="游戏说明"><svg><use href="#question"/></svg></button>
       <button class="square" id="freeze" aria-label="暂停游戏" title="暂停游戏 (P)" hidden><svg><use href="#pause"/></svg></button>
     </nav>
@@ -3706,7 +3706,7 @@ const Arsenal=(()=>{
     if(guided) emit(s,{x:0,y:-33},{effect:'rocket',tracking:true,size:9},guided,stats.damage*.65,cycles)
     s.kick=.085
     if(s.elapsed>=e.nextTone) {
-      tone(config.charged?340:680,140,.062,.027,'triangle')
+      fireSound(config)
       e.nextTone=s.elapsed+.063
     }
   }
@@ -5244,7 +5244,7 @@ const Endless=(()=>{
     const opening=[]
     for(let i=0;i<3;i++) opening[2*i+Math.floor(Math.random()*2)]=pool.splice(Math.floor(Math.random()*pool.length),1)[0]
     s.endless={
-      opening,dealt:0,forms:{},growth:attributes.map(()=>0),strike:null,elementTimer:0,nextTone:0,
+      opening,dealt:0,forms:{},growth:attributes.map(()=>0),strike:null,elementTimer:0,nextTone:0,nextImpact:0,nextDefeat:0,nextTierSound:0,
       combos:[],traces:[],traceTimes:{},nextRain:0,nextRay:0,nextMetal:0,volley:0,nextCore:0,coreIndex:0,
       aspects:{},fusions:{},casts:[],awaken:[],banner:null,
       force:{},effects:[],pets:[],totals:{主角:0},kills:0,peak:0,combo:0,until:0,shake:0,stop:0
@@ -5269,6 +5269,12 @@ const Endless=(()=>{
     if(item.twin) Object.assign(item.twin,{points:item.points,tier:item.tier,variant:item.variant})
     if(previous===item.tier) return
     item.pulse=.27
+    const e=state.endless
+    if(state.elapsed>=e.nextTierSound) {
+      e.nextTierSound=state.elapsed+.16
+      const pitch=[330,392,440,523,587,659,784,880][Math.min(7,item.tier)]
+      tone(pitch*.75,pitch,.14,.03,'sine')
+    }
     burst(x,item.y-10,colors[Math.min(7,item.tier)],15,125)
     announce(grade(item.tier)+' '+value(item))
   }
@@ -5306,6 +5312,8 @@ const Endless=(()=>{
     Arsenal.refresh(s)
     const color=colors[Math.min(7,item.tier)]
     s.receipt={messages,color,life:1.6}
+    tone(440,440,.19,.032,'triangle')
+    tone(880,880,.26,item.tier>=4?.031:.019,'sine',.052)
     burst(347,claimLine,color,24,155)
     announce(messages.join('，'))
     hud()
@@ -6615,6 +6623,20 @@ window.addEventListener('resize',resize)
 hud()
 resize()
 
+let music
+function syncMusic() {
+  if(!audible || mode!=='playing' || document.hidden) {
+    music?.pause()
+    return
+  }
+  if(!music) {
+    music=new window.Audio('night-shift.mp3')
+    music.loop=true
+    music.volume=.32
+  }
+  music.play().catch(()=>{})
+}
+
 let audio
 function enableAudio() {
   if (!audible) return
@@ -6624,7 +6646,7 @@ function enableAudio() {
     if (audio.state==='suspended') audio.resume()
   } catch {}
 }
-function tone(freq,end,duration,loudness,type='square',offset=0) {
+function tone(freq,end,duration,loudness,type='triangle',offset=0) {
   if (!audio || !audible || audio.state!=='running') return
   const at=audio.currentTime+offset
   const oscillator=audio.createOscillator()
@@ -6632,14 +6654,67 @@ function tone(freq,end,duration,loudness,type='square',offset=0) {
   oscillator.type=type
   oscillator.frequency.setValueAtTime(freq,at)
   oscillator.frequency.exponentialRampToValueAtTime(end,at+duration)
-  gain.gain.setValueAtTime(loudness,at)
+  gain.gain.setValueAtTime(0,at)
+  gain.gain.linearRampToValueAtTime(loudness,at+.002)
   gain.gain.exponentialRampToValueAtTime(.0001,at+duration)
   oscillator.connect(gain).connect(audio.destination)
   oscillator.start(at)
   oscillator.stop(at+duration)
 }
 function jingle(notes) {
-  notes.forEach((f,i)=>tone(f,f,.17,.038,'square',i*.084))
+  // One sixteenth at 144 BPM. The first cue still fires on the action.
+  notes.forEach((f,i)=>tone(f,f,.23,.041,'triangle',i*60/144/4))
+}
+
+// A short, reusable filtered crack. Keep audio independent of gameplay randomness.
+let crackBuffer
+function crack(level,rate) {
+  if(!audio || !audible || audio.state!=='running') return
+  if(!crackBuffer) {
+    crackBuffer=audio.createBuffer(1,1440,24000)
+    const samples=crackBuffer.getChannelData(0)
+    let seed=17,low=0
+    for(let i=0;i<samples.length;i++) {
+      seed=seed*16807%2147483647
+      low+=.48*(seed/1073741824-1-low)
+      samples[i]=low*Math.min(1,i/12)*Math.exp(-i/270)
+    }
+  }
+  const source=audio.createBufferSource()
+  const gain=audio.createGain()
+  source.buffer=crackBuffer
+  source.playbackRate.value=rate
+  gain.gain.value=level
+  source.connect(gain).connect(audio.destination)
+  source.start()
+}
+
+function fireSound(config) {
+  if(config.charged || config.explosive) {
+    tone(245,65,.14,.052)
+    crack(.045,.62)
+  } else if(config.model==='laser' || config.effect==='laser') {
+    tone(880,294,.077,.022,'sine')
+  } else if(config.model==='gatling') {
+    crack(.049,1.15)
+    tone(320,130,.042,.024)
+  } else {
+    tone(435,119,.058,.029)
+  }
+}
+
+function impactSound(e,critical) {
+  if(state.elapsed<e.nextImpact) return
+  e.nextImpact=state.elapsed+.078
+  crack(critical?.061:.037,critical?1.4:.92)
+  if(critical) tone(880,440,.084,.025,'sine')
+}
+
+function defeatSound(e,boss,elite) {
+  if(!boss && !elite && state.elapsed<e.nextDefeat) return
+  e.nextDefeat=state.elapsed+.065
+  crack(boss?.12:elite?.082:.055,boss?.32:.57)
+  tone(boss?220:175,boss?42:65,boss?.48:elite?.26:.16,boss?.125:elite?.08:.057)
 }
 function announce(text) {
   $('status').textContent=text
@@ -6667,6 +6742,7 @@ function destroy(m) {
   if(boss || m.elite) e.stop=boss?.12:.04
   Legion.fx(state,'death',m.x,m.y,boss?.65:.32,{species:m.species,r:m.size||62})
   Invasion.death(state,m)
+  defeatSound(e,boss,m.elite)
   if(m.kind===3) {
     const hasOtherBoss=state.enemies.some(t=>t!==m && t.kind===3 && t.hp>0)
     if(hasOtherBoss) {
@@ -6679,10 +6755,8 @@ function destroy(m) {
     state.shots=[]
     for(const color of ['#ff7349','#ffd939','#54e8ff']) burst(m.x,m.y,color,42,390)
     caption('+2000',m.x,m.y,'#ffed69',37)
-    tone(195,33,.44,.15,'triangle')
     return
   }
-  tone(160,39,.18,.075,'triangle')
   burst(m.x,m.y,colors[m.kind],20,180)
   caption('+'+points,m.x,Math.max(173,m.y-6),'#ffd949',19)
 }
@@ -6720,7 +6794,8 @@ function advance(dt) {
     m.hp=0
     s.lives=m.kind===3?0:s.lives-1
     s.hurt=.38
-    tone(210,39,.37,.07,'sawtooth')
+    tone(294,82,.28,.063)
+    tone(220,73,.22,.054,'triangle',.104)
     burst(m.x,m.y,'#ff4970',18,160)
     caption('-1',m.x,475,'#ff446d',31)
     hud()
@@ -6770,6 +6845,7 @@ function damageMonster(m,damage,shot) {
   if(shot?.crit) e.shake=Math.max(.09,e.shake)
   const flash=m.flash<.12
   if(flash) {
+    if(m.hp>0 && dealt>0) impactSound(e,shot?.crit)
     m.flash=.82
     burst(m.x,m.y+(m.size||sizes[m.kind])*.36,'#ffbd2b',3,93)
   }
@@ -6852,6 +6928,7 @@ function showEndlessLoadout(s) {
     detail,stats,hits,combos,buffs.join('　')].filter(Boolean).join('\n')
 }
 function display() {
+  syncMusic()
   const playing=mode==='playing'
   const ready=mode==='ready'
   const help=mode==='help'
@@ -6932,11 +7009,11 @@ function switchTo(lane) {
   const canSwitch=mode==='playing' && state.victory<=0 && lane!==state.lane
   if(!canSwitch) return
   state.lane=lane
-  tone(350,700,.085,.028,'sine')
+  tone(lane?294:587,lane?587:294,.093,.036,'sine')
   hud()
 }
 function soundIcon() {
-  const label=audible?'关闭音效':'开启音效'
+  const label=audible?'关闭音乐和音效':'开启音乐和音效'
   $('sound').setAttribute('aria-label',label)
   $('sound').title=label
   $('sound').querySelector('use').setAttribute('href',audible?'#speaker':'#mute')
@@ -6946,6 +7023,7 @@ $('sound').onclick=()=>{
   audible=!audible
   try {localStorage.setItem('dual-rush-audio',audible?'on':'off')} catch {}
   enableAudio()
+  syncMusic()
   if (audible) jingle([523,784])
   soundIcon()
 }
